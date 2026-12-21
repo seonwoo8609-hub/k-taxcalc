@@ -25,13 +25,13 @@
 
 ## 배포
 
-- GitHub Pages (`main` 브랜치 `/`) — 기본 주소: `https://seonwoo8609-hub.github.io/k-taxcalc/`
-- 커스텀 도메인 `money1sec.com` 연결 시:
-  1. 저장소 루트에 `CNAME` 파일을 만들고 `money1sec.com` 한 줄을 넣습니다.
-  2. `robots.txt`의 `Sitemap:` 주소와 `sitemap.xml`의 모든 `<loc>`를 `https://money1sec.com/...`로 바꿉니다.
-  3. 모든 HTML의 `canonical`, `og:url`, `og:image`, `twitter:image` URL 호스트를 `https://money1sec.com/`로 바꿉니다.
-  4. 도메인 DNS에서 GitHub Pages 연결(A/AAAA 또는 CNAME)과 HTTPS를 설정합니다.
-  5. Google Search Console에 `money1sec.com` 속성을 추가하고 새 sitemap을 제출합니다.
+- GitHub Pages (`gh-pages` 브랜치 `/`) — 주소: `https://money1sec.com/` (커스텀 도메인 연결 완료, 2026-12-21)
+- 커스텀 도메인 구성:
+  - 저장소 루트 `CNAME` 파일: `money1sec.com`
+  - DNS(호스팅케이알): `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` / `CNAME` `www` → `seonwoo8609-hub.github.io` (TTL 180)
+  - `robots.txt`·`sitemap.xml`·모든 HTML의 `canonical`, `og:url`, `og:image`, `twitter:image`가 `https://money1sec.com/` 기준
+  - GitHub Pages 설정: Custom domain `money1sec.com` · Enforce HTTPS
+- 남은 후속 작업: Google Search Console에 `money1sec.com` 속성을 추가하고 새 sitemap(`https://money1sec.com/sitemap.xml`)을 제출합니다.
 
 ## 애드센스
 

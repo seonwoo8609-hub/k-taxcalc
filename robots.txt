@@ -1,8 +1,7 @@
 # 머니1초 · 세금·환급 1초 계산기 (money1sec.com)
-# 현재 기본 주소: https://seonwoo8609-hub.github.io/k-taxcalc/
-# 커스텀 도메인(money1sec.com) 연결 후에는 아래 Sitemap 주소를
-#   https://money1sec.com/sitemap.xml 로 바꿔 주세요.
+# 현재 기본 주소: https://money1sec.com/
+# 커스텀 도메인 money1sec.com 연결 완료.
 User-agent: *
 Allow: /
 
-Sitemap: https://seonwoo8609-hub.github.io/k-taxcalc/sitemap.xml
+Sitemap: https://money1sec.com/sitemap.xml
