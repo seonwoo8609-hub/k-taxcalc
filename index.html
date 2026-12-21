@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
-<title>머니1초 · 세금·환급 1초 계산기 — 연말정산 환급·퇴직금·실업급여·월급 실수령액·대출 이자</title>
-<meta name="description" content="머니1초(money1sec.com) 세금·환급 1초 계산기. 2026년 기준 연말정산 환급액, 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 월급 실수령액(4대보험·소득세), 대출 이자(원리금균등·원금균등·만기일시)를 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.">
+<title>머니1초 · 세금·급여·금융 1초 계산기 8종 — 연말정산 환급·월급 실수령액·퇴직금·실업급여·대출 이자·전세월세·예적금·주휴수당</title>
+<meta name="description" content="머니1초(money1sec.com) 무료 계산기 8종. 2026년 기준 연말정산 환급액, 월급 실수령액(4대보험·소득세), 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 대출 이자(원리금균등·원금균등·만기일시), 전세 vs 월세 손익 비교(전월세 전환율), 예금·적금 세후 이자(단리·복리·세금우대·비과세), 주휴수당·알바 실수령액을 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="머니1초">
 <meta name="application-name" content="머니1초 · 세금·환급 1초 계산기">
@@ -15,16 +15,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="머니1초 · 세금·환급 1초 계산기">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="머니1초 · 세금·환급 1초 계산기 — 연말정산·퇴직금·실업급여·월급 실수령·대출 이자">
-<meta property="og:description" content="연말정산 환급액, 퇴직금 세후 실수령액, 실업급여, 월급 실수령액, 대출 이자를 2026년 공식 기준으로 바로 계산. 결과 복사·이미지 저장·원천징수영수증 PDF 자동 입력까지. 서버 전송 0%.">
+<meta property="og:title" content="머니1초 · 세금·급여·금융 1초 계산기 8종 — 환급·실수령액·퇴직금·실업급여·대출·전세월세·예적금·주휴수당">
+<meta property="og:description" content="연말정산 환급액, 월급 실수령액, 퇴직금, 실업급여, 대출 이자, 전세 vs 월세, 예금·적금 세후 이자, 주휴수당·알바 실수령액을 2026년 공식 기준으로 바로 계산. 결과 복사·이미지 저장·원천징수영수증 PDF 자동 입력까지. 서버 전송 0%.">
 <meta property="og:url" content="https://money1sec.com/">
 <meta property="og:image" content="https://money1sec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="머니1초 세금·환급 1초 계산기">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="머니1초 · 세금·환급 1초 계산기 — 연말정산·퇴직금·실업급여·월급 실수령·대출 이자">
-<meta name="twitter:description" content="연말정산 환급액, 퇴직금 세후 실수령액, 실업급여, 월급 실수령액, 대출 이자를 2026년 공식 기준으로 바로 계산. 결과 복사·이미지 저장·원천징수영수증 PDF 자동 입력까지. 서버 전송 0%.">
+<meta name="twitter:title" content="머니1초 · 세금·급여·금융 1초 계산기 8종 — 환급·실수령액·퇴직금·실업급여·대출·전세월세·예적금·주휴수당">
+<meta name="twitter:description" content="연말정산 환급액, 월급 실수령액, 퇴직금, 실업급여, 대출 이자, 전세 vs 월세, 예금·적금 세후 이자, 주휴수당·알바 실수령액을 2026년 공식 기준으로 바로 계산. 결과 복사·이미지 저장·원천징수영수증 PDF 자동 입력까지. 서버 전송 0%.">
 <meta name="twitter:image" content="https://money1sec.com/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -388,6 +388,55 @@ table.t .num{text-align:right;white-space:nowrap}
 .sitefoot ul a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .sitefoot-legal{margin-top:2px;padding-top:12px;border-top:1px solid rgb(0 0 0 / .08);font-size:11.5px;line-height:1.7;color:var(--faint)}
 @media (prefers-color-scheme: dark){.sitefoot-legal{border-top-color:rgb(255 255 255 / .1)}}
+
+/* ---------- calculator finder + 8-card 4×2 grid ---------- */
+.finder{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.finder-search{display:flex;align-items:center;gap:8px;height:46px;padding:0 10px 0 12px;background:var(--card);border-radius:14px}
+.finder-search:focus-within{box-shadow:0 0 0 2px var(--key)}
+.finder-search .finder-ico{color:var(--quiet);width:18px;height:18px}
+.finder-search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.finder-search input::placeholder{color:var(--faint);font-weight:500}
+.finder-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.finder-clear{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;background:var(--fill);color:var(--quiet)}
+.finder-clear .glyph{width:14px;height:14px}
+.finder-cats{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;min-width:0}
+.finder-cats::-webkit-scrollbar{display:none}
+.cat-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;transition:transform .12s ease-out}
+.cat-btn:active{transform:scale(.96)}
+.cat-btn[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.finder .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;overflow:visible;flex-wrap:nowrap;min-width:0}
+.finder .tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:76px;min-width:0;padding:11px 12px;border-radius:14px;background:var(--card);color:var(--text);text-align:left;white-space:normal;scroll-snap-align:none;transition:transform .12s ease-out}
+.finder .tab .t-top{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.finder .tab .glyph{width:18px;height:18px;flex:none;color:var(--quiet)}
+.finder .tab .t-full{display:inline;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.finder .tab .t-short{display:none}
+.finder .tab .t-desc{display:block;font-size:11.5px;font-weight:500;color:var(--quiet);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.finder .tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.finder .tab[aria-selected="true"] .glyph,.finder .tab[aria-selected="true"] .t-desc{color:var(--on-key);opacity:.78}
+.finder .tab:active{transform:scale(.98)}
+.finder-empty{font-size:13px;color:var(--quiet);line-height:1.5;padding:4px 2px 2px}
+@media (max-width:759px){
+  .finder .tabs{gap:6px}
+  .finder .tab{align-items:center;justify-content:center;min-height:60px;padding:7px 3px;gap:2px;text-align:center}
+  .finder .tab .t-top{flex-direction:column;gap:2px}
+  .finder .tab .glyph{width:17px;height:17px}
+  .finder .tab .t-full{display:none}
+  .finder .tab .t-short{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+  .finder .tab .t-desc{display:none}
+}
+@media (max-width:339px){
+  .finder .tab .t-short{font-size:11.5px}
+  .finder .tab{min-height:54px}
+}
+
+/* new calculator panels: desktop field grids */
+@media (min-width:980px){
+  #jeon-inputs .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px}
+  #sav-inputs .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px}
+  #sav-inputs .fields > .field:nth-child(1){grid-column:1/-1}
+  #alb-inputs .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px}
+  #alb-inputs .fields > .field:nth-child(3){grid-column:1/-1}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -395,7 +444,7 @@ table.t .num{text-align:right;white-space:nowrap}
   "@type": "WebApplication",
   "name": "머니1초 · 세금·환급 1초 계산기",
   "url": "https://money1sec.com/",
-  "description": "머니1초(money1sec.com) 세금·환급 1초 계산기. 2026년 기준 연말정산 환급액, 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 월급 실수령액(4대보험·소득세), 대출 이자(원리금균등·원금균등·만기일시)를 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.",
+  "description": "머니1초(money1sec.com) 무료 계산기 8종. 2026년 기준 연말정산 환급액, 월급 실수령액(4대보험·소득세), 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 대출 이자(원리금균등·원금균등·만기일시), 전세 vs 월세 손익 비교(전월세 전환율), 예금·적금 세후 이자(단리·복리·세금우대·비과세), 주휴수당·알바 실수령액을 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.",
   "applicationCategory": "FinanceApplication",
   "applicationSubCategory": "세금·금융 계산기",
   "operatingSystem": "Any (웹 브라우저)",
@@ -409,10 +458,13 @@ table.t .num{text-align:right;white-space:nowrap}
   },
   "featureList": [
     "연말정산 환급액 계산 (2026년 귀속, 지방소득세 포함)",
+    "월급 실수령액 계산 (2026년 4대보험 요율)",
     "퇴직금·퇴직소득세·세후 실수령액 계산",
     "실업급여(구직급여) 1일 지급액·총 예상액 계산",
-    "월급 실수령액 계산 (2026년 4대보험 요율)",
     "대출 이자 계산 (원리금균등·원금균등·만기일시)",
+    "전세 vs 월세 손익 비교 (전월세 전환율·손익분기 월세)",
+    "예금·적금 세후 이자 계산 (단리·복리, 일반과세·세금우대·비과세)",
+    "주휴수당·알바 실수령액 계산 (2026 최저임금·주 15시간 요건)",
     "원천징수영수증 PDF 자동 입력 (기기 내 처리)",
     "결과 요약 복사·결과 이미지 저장"
   ],
@@ -441,7 +493,7 @@ table.t .num{text-align:right;white-space:nowrap}
   ],
   "url": "https://money1sec.com/",
   "inLanguage": "ko",
-  "description": "머니1초(money1sec.com) 세금·환급 1초 계산기. 2026년 기준 연말정산 환급액, 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 월급 실수령액(4대보험·소득세), 대출 이자(원리금균등·원금균등·만기일시)를 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.",
+  "description": "머니1초(money1sec.com) 무료 계산기 8종. 2026년 기준 연말정산 환급액, 월급 실수령액(4대보험·소득세), 퇴직금(세후 실수령·퇴직소득세), 실업급여(구직급여), 대출 이자(원리금균등·원금균등·만기일시), 전세 vs 월세 손익 비교(전월세 전환율), 예금·적금 세후 이자(단리·복리·세금우대·비과세), 주휴수당·알바 실수령액을 1초 만에 계산합니다. 원천징수영수증 PDF 자동 채우기까지 100% 기기 안에서 처리하고 서버로 전송하지 않습니다.",
   "publisher": {
     "@type": "Organization",
     "name": "머니1초 · 세금·환급 1초 계산기",
@@ -758,12 +810,151 @@ table.t .num{text-align:right;white-space:nowrap}
         "@type": "Answer",
         "text": "이 계산기는 거치기간 없는 상환 기준이에요. 거치기간 동안 이자만 내는 대출은 거치기간 종료 후 남은 원금과 상환 기간으로 다시 계산하거나, 금융기관의 상환 스케줄을 확인하세요."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 이자만 비교하면 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대출이자만 보면 보증금을 적게 넣는 월세가 유리해 보일 수 있어요. 전세 보증금 중 내 돈은 묶여서 다른 곳에 넣었다면 얻었을 기회비용이 있으니, 그 기회비용을 함께 넣어야 정확해요. 이 계산기는 기대수익률(연 %)을 양쪽에 똑같이 적용해 비교해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기대수익률은 몇 %로 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보증금을 돌려받으면 넣어 둘 곳의 수익률이면 돼요. 파킹통장·정기예금 금리나 실제로 투자하고 있는 상품의 기대수익률을 넣으세요. 예금 금리가 3%라면 3으로 입력하면 돼요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전환율이 대출금리보다 높으면 무조건 전세가 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전환율은 전세를 월세로 바꿨을 때 내는 월세의 비율이에요. 전환율이 전세대출 금리보다 높으면 전세대출 이자보다 월세가 더 크다는 뜻이라 전세대출이 유리한 신호예요. 다만 전세보증금 반환 위험, 집값 변동, 대출 한도·보증료도 함께 따져 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출을 받지 않으면 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘전세대출 금액’ 칸에 0을 넣으면 돼요. 그러면 전세 총비용은 전세 보증금 전액의 기회비용만 계산되고, 월세 쪽은 월세 합계와 월세 보증금의 기회비용이 계산돼요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세세액공제는 어디에 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 세액공제를 반영하지 않아요. 무주택 세대주 등 요건을 채우면 월세 지출의 15~17%(총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도)를 소득세에서 돌려받으니, 실제로는 이 계산기보다 월세 쪽이 조금 더 유리해질 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예금과 적금 중 뭐가 이자가 더 많나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 금리·기간이라면 목돈을 한 번에 넣는 예금의 이자가 더 많아요. 적금은 매달 나눠 넣어 평균 예치 기간이 짧기 때문이에요. 예금 1,000만 원·연 3.5%·1년 단리 세전 이자는 350,000원이고, 적금 월 50만 원이면 113,750원이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일반과세 15.4%는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이자소득세 14%와 지방소득세(소득세의 10%) 1.4%를 합친 15.4%를 이자에서 원천징수해요. 세후 이자 = 세전 이자 × (1 − 0.154)예요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세금우대·비과세는 아무나 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세금우대(9.5%)는 요건을 충족하는 세금우대종합저축 등에만, 비과세(0%)는 만 65세 이상·장애인 등이 가입하는 비과세종합저축 등에만 적용돼요. 상품 설명서와 은행에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "복리 적금은 이자를 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 복리 적금을 월 복리(월 이자율 = 연 이자율 ÷ 12)로 계산해요. 실제 은행 상품은 만기 일시지급식·월 복리식 등 상품마다 계산 방식이 다르니 약정서의 만기 지급액을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도해지 이자도 계산할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 만기까지 유지했을 때의 세후 이자만 계산해요. 중도해지하면 상품별 중도해지 금리가 적용돼 훨씬 적은 이자를 받을 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주 15시간 미만인데 주휴수당을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 근로기준법 시행령 제30조에 따라 1주 소정근로시간이 15시간 미만인 근로자는 주휴수당 대상이 아니에요. 주 15시간 이상이고 소정근로일을 개근하며 다음 주에도 근무가 예정돼 있으면 주휴수당이 발생해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주휴수당(주) = 시급 × 주휴시간이고, 주휴시간은 (주간 근무시간 ÷ 40) × 8시간이에요. 시급 10,320원·주 15시간이면 주휴 3시간 → 주 30,960원, 월 환산(4.345주) 134,528원이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가끔 결근하면 주휴수당을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주휴수당은 소정근로일을 개근해야 생겨요. 한 주에 결근이 있으면 그 주의 주휴수당은 발생하지 않아요. 지각·조퇴는 개근으로 보는 것이 일반적이지만 사업장 규정을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "알바도 4대보험을 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주 15시간 이상 근무하면 원칙적으로 4대보험(국민연금·건강보험·고용보험·산재보험) 적용 대상이에요. 사업장에서 신고·가입 여부를 확인하고, 급여명세서의 공제 내역을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 예상 실수령액은 왜 실제 급여와 다를 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 한 달을 평균 4.345주(365 ÷ 12 ÷ 7)로 환산하고, 세금은 연간 기준 간이세액표 근사치로 계산해요. 실제 급여는 월별 근무일수, 연장·야간·휴일수당, 식대·상여, 회사의 원천징수 방식에 따라 달라질 수 있어요."
+      }
     }
   ]
 }
 </script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="glyph-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5"/><rect x="5" y="10.5" width="14" height="9.5" rx="2"/></g></symbol>
+  <symbol id="glyph-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></g></symbol>
+  <symbol id="glyph-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></g></symbol>
+  <symbol id="glyph-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2 2 0 0 1 19.5 7v10a2 2 0 0 1-2 2h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M14.5 12h5v3h-5a1.5 1.5 0 0 1 0-3z"/></g></symbol>
+  <symbol id="glyph-chart-bar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20V12h3.5v8zM10.2 20V6h3.6v14zM15.9 20v-9h3.6v9z"/><path d="M3.5 20h17"/></g></symbol>
+  <symbol id="glyph-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></g></symbol>
+  <symbol id="glyph-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M8 9l4-4 4 4M5 19h14"/></g></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></g></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></g></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M5.1 14.2a7.5 7.5 0 1 0 1.2-8.4L4 10"/></g></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></g></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+  <symbol id="glyph-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M8 19.5h8M5.5 7.5h13"/><path d="M5.5 7.5 3 13.5a3 3 0 0 0 5 0zM18.5 7.5 16 13.5a3 3 0 0 0 5 0z"/></g></symbol>
+  <symbol id="glyph-piggy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5c0-3.6 3.2-6.2 7.4-6.2 4 0 6.9 2 7.5 4.6l1.6.5v3l-1.9.6c-.5 1.3-1.4 2.3-2.6 3V21h-3v-1.6c-.6.1-1.3.2-1.9.2s-1.3-.1-1.9-.2V21h-3v-1.6c-1.6-.9-2.7-2.2-3-3.9z"/><path d="M7 10.5 5.6 8.5"/><path d="M15.5 12.5h.01"/><path d="M12 7.3V5"/></g></symbol>
+  <symbol id="glyph-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></g></symbol>
+</svg>
 <div class="app">
 
   <header class="top">
@@ -782,28 +973,56 @@ table.t .num{text-align:right;white-space:nowrap}
     <a href="terms.html">이용약관·면책</a>
   </nav>
 
-  <div class="tabs" role="tablist" aria-label="계산기 선택">
-    <button class="tab" id="tab-ye" role="tab" aria-controls="panel-ye" aria-selected="true" data-tab="ye" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>
-      <span class="t-full">연말정산 환급</span><span class="t-short">연말정산</span>
-    </button>
-    <button class="tab" id="tab-se" role="tab" aria-controls="panel-se" aria-selected="false" data-tab="se" tabindex="-1" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>
-      <span class="t-full">퇴직금 계산기</span><span class="t-short">퇴직금</span>
-    </button>
-    <button class="tab" id="tab-un" role="tab" aria-controls="panel-un" aria-selected="false" data-tab="un" tabindex="-1" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg>
-      <span class="t-full">실업급여 계산기</span><span class="t-short">실업급여</span>
-    </button>
-    <button class="tab" id="tab-pay" role="tab" aria-controls="panel-pay" aria-selected="false" data-tab="pay" tabindex="-1" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
-      <span class="t-full">월급 실수령액</span><span class="t-short">실수령액</span>
-    </button>
-    <button class="tab" id="tab-loan" role="tab" aria-controls="panel-loan" aria-selected="false" data-tab="loan" tabindex="-1" type="button">
-      <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>
-      <span class="t-full">대출 이자 계산기</span><span class="t-short">대출이자</span>
-    </button>
-  </div>
+  <!-- ====== 계산기 빠른 탐색: 검색 · 카테고리 · 8종 4×2 그리드 ====== -->
+  <section class="finder" id="finder" aria-label="계산기 빠른 찾기">
+    <div class="finder-search">
+      <svg class="glyph finder-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <label class="sr" for="calc-search">계산기 검색</label>
+      <input id="calc-search" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="계산기 찾기 — 예: 환급, 실업급여, 전세, 적금, 알바">
+      <button class="finder-clear" id="calc-search-clear" type="button" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="finder-cats" role="group" aria-label="계산기 분류">
+      <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">전체</button>
+      <button class="cat-btn" type="button" data-cat="pay" aria-pressed="false">급여·세금</button>
+      <button class="cat-btn" type="button" data-cat="retire" aria-pressed="false">퇴직·실업</button>
+      <button class="cat-btn" type="button" data-cat="finance" aria-pressed="false">대출·금융</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="계산기 선택 (8종)">
+      <button class="tab" id="tab-ye" role="tab" aria-controls="panel-ye" aria-selected="true" data-tab="ye" data-cat="pay" data-keys="연말정산 환급 환급금 세금 결정세액 기납부세액 경정청구 홈택스 월세 카드 공제 원천징수 pdf" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg><span class="t-full">연말정산 환급</span><span class="t-short">연말정산</span></span>
+        <span class="t-desc">환급액 · 경정청구</span>
+      </button>
+      <button class="tab" id="tab-se" role="tab" aria-controls="panel-se" aria-selected="false" data-tab="se" data-cat="retire" data-keys="퇴직금 퇴직소득세 세후 실수령 퇴사 법정퇴직금 평균임금 irp" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg><span class="t-full">퇴직금</span><span class="t-short">퇴직금</span></span>
+        <span class="t-desc">세후 실수령 · 퇴직소득세</span>
+      </button>
+      <button class="tab" id="tab-un" role="tab" aria-controls="panel-un" aria-selected="false" data-tab="un" data-cat="retire" data-keys="실업급여 구직급여 실업 수급자격 소정급여일수 고용센터 이직" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg><span class="t-full">실업급여</span><span class="t-short">실업급여</span></span>
+        <span class="t-desc">조건 · 총 예상 수령액</span>
+      </button>
+      <button class="tab" id="tab-pay" role="tab" aria-controls="panel-pay" aria-selected="false" data-tab="pay" data-cat="pay" data-keys="월급 실수령액 연봉 4대보험 소득세 식대 비과세 월급실수령" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span class="t-full">월급 실수령액</span><span class="t-short">실수령액</span></span>
+        <span class="t-desc">4대보험 · 소득세 차감</span>
+      </button>
+      <button class="tab" id="tab-loan" role="tab" aria-controls="panel-loan" aria-selected="false" data-tab="loan" data-cat="finance" data-keys="대출 이자 원리금균등 원금균등 만기일시 상환 금리 원금" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span class="t-full">대출 이자</span><span class="t-short">대출이자</span></span>
+        <span class="t-desc">3가지 상환방식 비교</span>
+      </button>
+      <button class="tab" id="tab-jeon" role="tab" aria-controls="panel-jeon" aria-selected="false" data-tab="jeon" data-cat="finance" data-keys="전세 월세 전월세 전환율 전세대출 보증금 기회비용 비교" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-scale"></use></svg><span class="t-full">전세 vs 월세</span><span class="t-short">전세·월세</span></span>
+        <span class="t-desc">총비용 · 전환율 비교</span>
+      </button>
+      <button class="tab" id="tab-sav" role="tab" aria-controls="panel-sav" aria-selected="false" data-tab="sav" data-cat="finance" data-keys="예금 적금 이자 세후 정기예금 정기적금 단리 복리 비과세 세금우대 15.4%" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-piggy"></use></svg><span class="t-full">예금·적금 이자</span><span class="t-short">예금·적금</span></span>
+        <span class="t-desc">세후 이자 · 만기 수령액</span>
+      </button>
+      <button class="tab" id="tab-alb" role="tab" aria-controls="panel-alb" aria-selected="false" data-tab="alb" data-cat="pay" data-keys="주휴수당 알바 아르바이트 시급 최저임금 4대보험 3.3% 실수령" tabindex="-1" type="button">
+        <span class="t-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg><span class="t-full">주휴수당·알바</span><span class="t-short">주휴·알바</span></span>
+        <span class="t-desc">주휴수당 · 실수령액</span>
+      </button>
+    </div>
+    <p class="finder-empty" id="finder-empty" hidden>찾는 계산기가 없어요. 다른 낱말로 찾아보세요 — 예: 환급, 퇴직금, 전세, 적금, 주휴</p>
+  </section>
 
   <!-- =====================================================================
        PANEL 1 · 연말정산 환급
@@ -1272,6 +1491,24 @@ table.t .num{text-align:right;white-space:nowrap}
           </div>
         </details>
 
+        <details class="card acc" id="se-acc-tip">
+          <summary><span class="sum-t">퇴직금 실전 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① IRP로 받으면 당장 세금을 내지 않아요 (과세이연)</h4>
+            <p>퇴직금을 IRP(개인형 퇴직연금) 계좌로 이체하면 퇴직소득세를 바로 떼지 않아요. 55세 이후 연금으로 받으면 퇴직소득세의 30~50%를 감면받아요(연금 수령 10년차까지 30%, 11~20년차 40%, 21년차부터 50%). 다만 중도 인출·해지는 과세이연 혜택이 사라지거나 불이익이 있을 수 있어요.</p>
+            <h4>② 퇴직금은 퇴직일부터 14일 이내에 받아요</h4>
+            <p>근로자퇴직급여 보장법 제9조에 따라 사용자는 원칙적으로 퇴직일부터 14일 이내에 퇴직금을 지급해야 해요. 근로자와 합의하면 기간을 연장할 수 있지만, 합의 없이 늦어지면 지연이자가 붙을 수 있고 고용노동부에 진정할 수 있어요.</p>
+            <h4>③ 중간정산을 받았다면 근속기간이 새로 시작돼요</h4>
+            <p>퇴직금 중간정산을 받으면 그 다음 날부터 근속기간을 다시 계산해요. 이 계산기의 입사일 칸에 “중간정산일 다음 날”을 넣고, 그 이후에 받은 급여만 입력하세요. 중간정산은 무주택자 주택구입, 임차보증금, 6개월 이상 요양 등 법에서 정한 사유가 있어야 해요.</p>
+            <h4>④ 퇴직소득세는 실효세율이 낮아요</h4>
+            <p>퇴직소득세는 근속연수공제·환산급여공제로 과세표준이 크게 줄어 실효세율이 1~7% 안팎이에요. 퇴직금 1억 원·근속 20년이면 퇴직소득세 112만 원 + 지방소득세 11만 2,000원 = 123만 2,000원(약 1.2%)이에요. 퇴직금을 받기 전에 세후 실수령액을 확인해 보세요.</p>
+            <h4>⑤ 이직 전에는 연차수당·상여금도 평균임금에 들어가요</h4>
+            <p>퇴직 전 3개월 임금과 최근 1년간 상여·연차수당의 3/12이 평균임금에 포함돼요. 퇴사 시점을 정하기 전에 이 계산기로 세전·세후 금액을 비교해 보세요.</p>
+            <p class="note">이 계산기는 퇴직금과 퇴직소득세만 계산하며, IRP 운용수익·수수료와 회사 규정에 따른 추가 지급분은 반영하지 않아요.</p>
+          </div>
+        </details>
+
         <details class="card acc" id="se-acc-faq">
           <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
           <div class="acc-body faq">
@@ -1456,6 +1693,24 @@ table.t .num{text-align:right;white-space:nowrap}
           </div>
         </details>
 
+        <details class="card acc" id="un-acc-tip">
+          <summary><span class="sum-t">실업급여 실전 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① 퇴사 이유가 실업급여를 좌우해요</h4>
+            <p>권고사직·계약만료·정리해고는 원칙적으로 구직급여 수급 대상이에요. 자발적 퇴사는 원칙적으로 수급이 어렵지만, 임금체불·최저임금 위반·질병·보육 등 부득이한 사유가 있으면 수급할 수 있어요. 퇴사 전에 회사에 이직확인서 제출을 꼭 확인하세요.</p>
+            <h4>② 퇴사 다음 날부터 12개월 안에 신청·수급을 마쳐요</h4>
+            <p>구직급여는 이직일 다음 날부터 12개월 이내에 수급자격 신청과 실업인정을 모두 마쳐야 남은 일수까지 받을 수 있어요. 퇴사 후 바로 고용24 온라인이나 거주지 고용센터에서 수급자격 인정 신청을 하세요.</p>
+            <h4>③ 빨리 재취업하면 조기재취업수당이 있어요</h4>
+            <p>수급자가 요건을 갖춰 조기 재취업하면 남은 소정급여일수의 1/2에 해당하는 금액을 조기재취업수당으로 받을 수 있어요(고용보험법 제64조). 재취업한 날부터 일정 기간(보통 6개월 이상) 계속 고용되는지 등 요건이 있으니 고용센터에서 확인하세요.</p>
+            <h4>④ 수급 중 아르바이트·급여는 반드시 신고하세요</h4>
+            <p>수급 중 일용·단시간 취업으로 소득이 있으면 실업인정일에 신고해야 해요. 신고하지 않으면 부정수급으로 추가 징수와 수급 제한 불이익을 받을 수 있어요.</p>
+            <h4>⑤ 재취업 활동 내역을 꼼꼼히 남기세요</h4>
+            <p>실업인정을 받으려면 입사지원·면접·직업훈련 등 재취업 활동을 해야 해요. 지원한 회사명·일시·방법을 기록하고, 고용24에서 온라인 실업인정을 활용하면 시간을 아낄 수 있어요.</p>
+            <p class="note">이 계산기는 퇴직 전 평균임금과 가입기간·연령을 기준으로 한 모의 계산이며, 실제 수급 자격과 금액은 고용센터의 결정에 따라 달라요.</p>
+          </div>
+        </details>
+
         <details class="card acc" id="un-acc-faq">
           <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
           <div class="acc-body faq">
@@ -1629,6 +1884,24 @@ table.t .num{text-align:right;white-space:nowrap}
           </div>
         </details>
 
+        <details class="card acc" id="pay-acc-tip">
+          <summary><span class="sum-t">월급 실수령액 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① 식대는 월 20만 원까지 비과세예요</h4>
+            <p>식대를 비과세로 지급하면 월 20만 원(연 240만 원)까지 과세소득에서 빠져 4대보험료와 소득세가 줄어요. 연봉 협상 때 “식대 포함 연봉”인지 “식대 별도”인지 확인하세요.</p>
+            <h4>② 연금저축·IRP로 세액공제를 받으세요</h4>
+            <p>연금저축(연 600만 원)과 IRP(연 300만 원)를 합쳐 연 900만 원까지 세액공제 대상이에요. 총급여 5,500만 원 이하 16.5%, 5,500만 원 초과 13.2%를 연말정산에서 돌려받아요(2026년 기준).</p>
+            <h4>③ 부양가족은 요건을 확인하고 올리세요</h4>
+            <p>기본공제는 1명당 150만 원(본인 포함)이에요. 배우자·부모·자녀 등 나이와 소득 요건(연 소득 100만 원 이하 등)을 충족해야 하고, 부부가 같은 가족을 중복으로 올리면 가산세가 붙을 수 있어요.</p>
+            <h4>④ 연봉 협상은 ‘월 실수령액’으로 비교하세요</h4>
+            <p>같은 연봉 4,500만 원이라도 부양가족 수·식대·상여 구조에 따라 월 실수령액이 달라져요. 이직·연봉 협상 전에 이 계산기로 조건별 실수령액을 비교해 보세요. 2026년 근로자 부담 요율은 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%(건강보험료 기준), 고용보험 0.9%예요.</p>
+            <h4>⑤ 회사가 뗀 소득세는 연말정산에서 정산돼요</h4>
+            <p>매달 급여에서 뗀 소득세는 국세청 간이세액표에 따른 선납금이에요. 부양가족·의료비·월세·카드 사용액에 따라 이듬해 1~2월 연말정산에서 환급 또는 추가납부가 정해져요.</p>
+            <p class="note">이 계산기는 연간 과세표준으로 소득세를 계산해 12로 나눈 근사치이며, 자녀세액공제·연금저축·보장성보험료·주택청약 등은 반영하지 않았어요.</p>
+          </div>
+        </details>
+
         <details class="card acc" id="pay-acc-faq">
           <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
           <div class="acc-body faq">
@@ -1781,7 +2054,25 @@ table.t .num{text-align:right;white-space:nowrap}
               <li>변동금리(기준금리 연동) 금리 변동, 거치기간(이자만 내는 기간), 중도상환수수료, 취급수수료, 인지세(5천만 원 초과 대출계약서), 근저당 설정비·보험료 등 부대비용.</li>
               <li>실제 상환액은 금융기관의 상환 스케줄과 약정에 따라 달라질 수 있으니 대출 계약서·금융기관 앱의 상환 내역을 확인하세요.</li>
             </ul>
-            <p class="note">근거: 은행·저축은행의 일반 상환방식(원리금균등·원금균등·만기일시) 계산 공식, 금융감독원 금융소비자 정보 포털 ‘파인’ 대출이자 계산 안내.</p>
+            <p class="note">근거: 은행·저축은행의 일반 상환방식(원리금균등·원금균등·만기일시) 계산 공식, 금융감독원 금융소비자 정보 포털 ‘파인’ 대출이자 계산 안내. 2026년 12월 기준.</p>
+          </div>
+        </details>
+
+        <details class="card acc" id="loan-acc-tip">
+          <summary><span class="sum-t">대출 이자 실전 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① 상환방식 차이 — 월 부담 vs 총 이자</h4>
+            <p>원리금균등은 매월 같은 금액이라 계획을 세우기 쉽고, 원금균등은 총 이자가 적지만 첫 달 부담이 커요. 만기일시는 월 부담이 가장 적은 대신 총 이자가 가장 많아요. 원금 1억 원·연 5%·5년이면 총 이자가 원리금균등 13,227,402원, 원금균등 12,708,333원, 만기일시 25,000,000원이에요.</p>
+            <h4>② 금리 0.1%p 차이를 가볍게 보지 마세요</h4>
+            <p>원금 1억 원·5년 원리금균등 기준으로 연 5.0%에서 5.1%로 0.1%p 오르면 총 이자가 약 27만 5,000원 늘어요(13,227,402원 → 13,502,494원). 금리를 0.1%p라도 낮추면 같은 기간 동안 그만큼 아낄 수 있어요.</p>
+            <h4>③ 중도상환수수료는 보통 3년 안에만 붙어요</h4>
+            <p>대출 실행일부터 3년 이내 중도상환하면 남은 원금 × 수수료율(상품별 0.2~1.4% 등)을 내는 경우가 많고, 3년이 지나면 면제되는 경우가 많아요. 갚을 여유가 생겼다면 수수료 면제 시점을 먼저 확인하세요.</p>
+            <h4>④ 대출 갈아타기(대환) 전에는 총비용을 비교하세요</h4>
+            <p>금리가 낮아도 인지세·근저당 설정비·말소 비용·중도상환수수료를 더하면 손해가 될 수 있어요. 기존 대출과 대환 대출의 조건을 각각 이 계산기에 넣어 총 이자를 비교하세요.</p>
+            <h4>⑤ 여유 자금이 생기면 ‘기간 단축’과 ‘월 납입금 감소’를 비교하세요</h4>
+            <p>중도상환·추가 상환 때 기간을 줄이면 총 이자가 크게 줄고, 월 납입금을 줄이면 당장 부담이 가벼워져요. 기간이나 원금을 바꿔 두 번 계산해 보면 선택하기 쉬워요.</p>
+            <p class="note">이 계산기는 변동금리·거치기간·중도상환수수료·취급수수료·인지세 등은 반영하지 않았어요.</p>
           </div>
         </details>
 
@@ -1808,6 +2099,572 @@ table.t .num{text-align:right;white-space:nowrap}
     </div>
   </section>
 
+  <!-- =====================================================================
+       PANEL 6 · 전세 vs 월세 손익 비교
+       ===================================================================== -->
+  <section class="panel" id="panel-jeon" role="tabpanel" aria-labelledby="tab-jeon" hidden>
+    <div class="layout">
+
+      <div class="col-inputs">
+        <section class="card inputs" id="jeon-inputs">
+          <h2 class="card-title">내 숫자 넣기</h2>
+          <p class="card-sub">전세와 월세의 거주 기간 총비용을 비교해요. 값을 바꾸면 바로 다시 계산돼요.</p>
+
+          <div class="fields">
+            <label class="field" for="jeon-deposit">
+              <span class="field-head"><span class="field-label">전세 보증금</span><span class="field-hint">전세 매물의 보증금</span></span>
+              <span class="input-wrap"><input id="jeon-deposit" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="300,000,000" aria-describedby="jeon-deposit-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 전세 보증금 선택">
+                <button class="chip" type="button" data-target="jeon-deposit" data-op="set" data-val="200000000">2억</button>
+                <button class="chip" type="button" data-target="jeon-deposit" data-op="set" data-val="300000000">3억</button>
+                <button class="chip" type="button" data-target="jeon-deposit" data-op="set" data-val="500000000">5억</button>
+                <button class="chip" type="button" data-target="jeon-deposit" data-op="add" data-val="100000000">+1억</button>
+              </div>
+              <span class="field-help" id="jeon-deposit-help">전세로 살 때 필요한 보증금 전체 금액. 전세대출을 받으면 그 금액을 아래에 넣으세요.</span>
+            </label>
+            <label class="field" for="jeon-loan">
+              <span class="field-head"><span class="field-label">전세대출 금액</span><span class="field-hint">안 받으면 0</span></span>
+              <span class="input-wrap"><input id="jeon-loan" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="200,000,000" aria-describedby="jeon-loan-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 전세대출 금액 선택">
+                <button class="chip" type="button" data-target="jeon-loan" data-op="set" data-val="0">0원</button>
+                <button class="chip" type="button" data-target="jeon-loan" data-op="set" data-val="100000000">1억</button>
+                <button class="chip" type="button" data-target="jeon-loan" data-op="set" data-val="200000000">2억</button>
+                <button class="chip" type="button" data-target="jeon-loan" data-op="set" data-val="300000000">3억</button>
+              </div>
+              <span class="field-help" id="jeon-loan-help">전세자금대출(버팀목·전세자금·은행 전세대출)로 빌린 금액. 보증금보다 클 수는 없어요.</span>
+            </label>
+            <label class="field" for="jeon-loan-rate">
+              <span class="field-head"><span class="field-label">전세대출 연 이자율</span><span class="field-hint">연 · %</span></span>
+              <span class="input-wrap"><input id="jeon-loan-rate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="3.5" aria-describedby="jeon-loan-rate-help"><span class="suffix">%</span></span>
+              <div class="chips" role="group" aria-label="빠른 전세대출 금리 선택">
+                <button class="chip" type="button" data-target="jeon-loan-rate" data-op="set" data-val="2.5">2.5%</button>
+                <button class="chip" type="button" data-target="jeon-loan-rate" data-op="set" data-val="3">3%</button>
+                <button class="chip" type="button" data-target="jeon-loan-rate" data-op="set" data-val="3.5">3.5%</button>
+                <button class="chip" type="button" data-target="jeon-loan-rate" data-op="set" data-val="4">4%</button>
+                <button class="chip" type="button" data-target="jeon-loan-rate" data-op="set" data-val="5">5%</button>
+              </div>
+              <span class="field-help" id="jeon-loan-rate-help">전세대출의 연 이자율. 전월세 전환율과 비교해 어느 쪽이 유리한지도 알려드려요.</span>
+            </label>
+            <label class="field" for="jeon-wdeposit">
+              <span class="field-head"><span class="field-label">월세 보증금</span><span class="field-hint">월세 매물의 보증금</span></span>
+              <span class="input-wrap"><input id="jeon-wdeposit" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="30,000,000" aria-describedby="jeon-wdeposit-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 월세 보증금 선택">
+                <button class="chip" type="button" data-target="jeon-wdeposit" data-op="set" data-val="10000000">1,000만</button>
+                <button class="chip" type="button" data-target="jeon-wdeposit" data-op="set" data-val="30000000">3,000만</button>
+                <button class="chip" type="button" data-target="jeon-wdeposit" data-op="set" data-val="50000000">5,000만</button>
+              </div>
+              <span class="field-help" id="jeon-wdeposit-help">월세로 살 때 내는 보증금. 이 돈도 묶이므로 기회비용에 넣어요.</span>
+            </label>
+            <label class="field" for="jeon-rent">
+              <span class="field-head"><span class="field-label">월세</span><span class="field-hint">한 달 기준</span></span>
+              <span class="input-wrap"><input id="jeon-rent" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1,000,000" aria-describedby="jeon-rent-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 월세 선택">
+                <button class="chip" type="button" data-target="jeon-rent" data-op="set" data-val="500000">50만</button>
+                <button class="chip" type="button" data-target="jeon-rent" data-op="set" data-val="1000000">100만</button>
+                <button class="chip" type="button" data-target="jeon-rent" data-op="set" data-val="1500000">150만</button>
+                <button class="chip" type="button" data-target="jeon-rent" data-op="add" data-val="100000">+10만</button>
+                <button class="chip" type="button" data-target="jeon-rent" data-op="add" data-val="500000">+50만</button>
+              </div>
+              <span class="field-help" id="jeon-rent-help">매달 내는 월세(관리비 제외). 관리비는 양쪽이 비슷하면 빼고 월세만 비교하세요.</span>
+            </label>
+            <label class="field" for="jeon-yield">
+              <span class="field-head"><span class="field-label">기대수익률</span><span class="field-hint">연 · 기회비용</span></span>
+              <span class="input-wrap"><input id="jeon-yield" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="3" aria-describedby="jeon-yield-help"><span class="suffix">%</span></span>
+              <div class="chips" role="group" aria-label="빠른 기대수익률 선택">
+                <button class="chip" type="button" data-target="jeon-yield" data-op="set" data-val="2">2%</button>
+                <button class="chip" type="button" data-target="jeon-yield" data-op="set" data-val="3">3%</button>
+                <button class="chip" type="button" data-target="jeon-yield" data-op="set" data-val="4">4%</button>
+                <button class="chip" type="button" data-target="jeon-yield" data-op="set" data-val="5">5%</button>
+              </div>
+              <span class="field-help" id="jeon-yield-help">보증금으로 묶인 돈을 예금·투자에 넣었다면 얻었을 연 수익률. 정기예금 금리나 실제 투자 기대수익률을 넣으세요.</span>
+            </label>
+            <label class="field" for="jeon-years">
+              <span class="field-head"><span class="field-label">거주 기간</span><span class="field-hint">몇 년 살지</span></span>
+              <span class="input-wrap"><input id="jeon-years" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="2" aria-describedby="jeon-years-help"><span class="suffix">년</span></span>
+              <div class="chips" role="group" aria-label="빠른 거주 기간 선택">
+                <button class="chip" type="button" data-target="jeon-years" data-op="set" data-val="1">1년</button>
+                <button class="chip" type="button" data-target="jeon-years" data-op="set" data-val="2">2년</button>
+                <button class="chip" type="button" data-target="jeon-years" data-op="set" data-val="3">3년</button>
+                <button class="chip" type="button" data-target="jeon-years" data-op="set" data-val="5">5년</button>
+              </div>
+              <span class="field-help" id="jeon-years-help">계약 기간(보통 2년)이나 실제로 살 계획인 기간. 길수록 차이가 커져요.</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="jeon-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
+          </div>
+          <a class="see-result" href="#jeon-result" data-see-result="jeon">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
+        </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="jeon-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 기준 · 기회비용 포함 총비용 비교</span>
+            <span class="state" id="jeon-state" data-tone="good"><i class="dot"></i><span id="jeon-state-t">전세 유리</span></span>
+          </div>
+          <p class="big-label" id="jeon-biglabel">전세가 유리한 금액 (2년)</p>
+          <p class="big" aria-live="off"><span class="num" id="jeon-big">5,800,000</span><span class="unit">원</span></p>
+          <p class="result-note" id="jeon-note">2년 동안 전세 총비용 20,000,000원이 월세 총비용 25,800,000원보다 5,800,000원 적어요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">전세 총비용 (기간)</span><span class="v v-lg" id="jeon-jeon-total">20,000,000원</span></div>
+            <div class="stat"><span class="k">월세 총비용 (기간)</span><span class="v" id="jeon-wolse-total">25,800,000원</span></div>
+            <div class="stat"><span class="k">전월세 전환율</span><span class="v" id="jeon-conv">4.44%</span></div>
+            <div class="stat span2"><span class="k">손익분기 월세 (두 비용이 같아지는 월세)</span><span class="v" id="jeon-breakeven">758,333원</span></div>
+          </div>
+          <p class="result-foot" id="jeon-foot">전월세 전환율 4.44% vs 전세대출 금리 3.5% — 전환율이 높을수록 전세대출이 유리해요.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="jeon-copy" type="button"><span id="jeon-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="jeon-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="jeon-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="jeon-live" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="col-detail">
+        <details class="card acc" id="jeon-acc-calc" open>
+          <summary><span class="sum-t">계산 과정</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body"><div class="bd" id="jeon-bd"></div></div>
+        </details>
+        <details class="card acc" id="jeon-acc-guide">
+          <summary><span class="sum-t">공식 기준과 계산 방법</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>전세와 월세, 거주 기간 “총비용”으로 비교해요</h4>
+            <p>전세는 보증금(목돈)이 묶이고 대출이자를 내고, 월세는 매달 월세를 내요. 어느 쪽이 유리한지는 거주 기간 동안 실제로 나가는 비용을 합쳐 비교하면 보여요. 이 계산기는 ① 전세대출 이자 ② 전세 자기자본의 기회비용 ③ 월세 합계 ④ 월세 보증금의 기회비용을 더해 거주 기간(년) 총액으로 비교해요.</p>
+
+            <h4>계산 공식</h4>
+            <ul>
+              <li><strong>전세 총비용</strong> = 전세대출 금액 × 연 이자율 × 거주기간 + (전세보증금 − 전세대출 금액) × 기대수익률 × 거주기간</li>
+              <li><strong>월세 총비용</strong> = 월세 × 12 × 거주기간 + 월세 보증금 × 기대수익률 × 거주기간</li>
+              <li><strong>차이</strong> = 전세 총비용 − 월세 총비용. 양수(+)면 월세가 유리, 음수(−)면 전세가 유리해요.</li>
+            </ul>
+            <p>기회비용이란 보증금으로 묶인 돈을 예금·채권 등에 넣었다면 얻었을 수익률(연 %)을 곱해 계산한 비용이에요. 예금 금리나 실제 투자하고 있는 상품의 기대수익률을 넣어 보세요.</p>
+
+            <h4>전환율로 한 번 더 확인 — 전월세 전환율 vs 전세대출 금리</h4>
+            <p><strong>전월세 전환율</strong> = 월세 × 12 ÷ (전세보증금 − 월세보증금) × 100. 전환율이 전세대출 금리보다 <strong>높으면</strong> 전세대출을 받아 전세로 가는 쪽이 유리하고, <strong>낮으면</strong> 월세가 유리한 신호예요.</p>
+            <div class="table-wrap">
+              <table class="t">
+                <thead><tr><th>기본값 조건 (2년 거주)</th><th class="num">금액</th></tr></thead>
+                <tbody>
+                  <tr><td>전세 보증금 3억 · 전세대출 2억 · 연 3.5% · 자기자본 1억 · 기대수익률 3%</td><td class="num">전세 총비용 20,000,000원</td></tr>
+                  <tr><td>월세 보증금 3,000만 · 월세 100만</td><td class="num">월세 총비용 25,800,000원</td></tr>
+                  <tr><td>차이 (2년) · 월 환산</td><td class="num">5,800,000원 · 월 241,667원</td></tr>
+                  <tr><td>전월세 전환율 (월세 100만 기준)</td><td class="num">4.44%</td></tr>
+                  <tr><td>손익분기 월세 (두 비용이 같아지는 월세)</td><td class="num">758,333원</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">위 표는 이 계산기 기본값 기준이에요. 전환율 4.44%가 전세대출 금리 3.5%보다 높으므로 전세대출이 유리한 신호예요.</p>
+
+            <h4>이 계산기가 반영하지 않은 것</h4>
+            <ul>
+              <li>월세세액공제(총급여 8,000만 원 이하·무주택 세대주 등 요건), 전세대출 이자 소득공제, 전세보증금 반환 위험(깡통전세·보증보험료), 집값·전세가 변동.</li>
+              <li>중개수수료·이사비·취등록세, 대출 거치기간·중도상환수수료·보증료, 관리비.</li>
+            </ul>
+            <p class="note">근거: 전월세 전환율(월세 × 12 ÷ (전세보증금 − 월세보증금)) 공식, 금융감독원 금융소비자 정보 포털 ‘파인’ 전월세 전환율·전세자금대출 안내. 2026년 12월 기준.</p>
+          </div>
+        </details>
+        <details class="card acc" id="jeon-acc-tip">
+          <summary><span class="sum-t">전세·월세 선택 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① 전환율과 대출금리를 나란히 비교하세요</h4>
+            <p>전월세 전환율이 전세대출 금리보다 높으면 전세대출로 전세 가는 쪽이 유리하고, 낮으면 월세가 유리한 신호예요. 예를 들어 전환율이 4.44%이고 전세대출 금리가 3.5%라면 전세대출이 유리해요. 이 계산기는 두 숫자를 나란히 보여 줘요.</p>
+            <h4>② 계약 갱신 때는 5% 상한을 기억하세요</h4>
+            <p>주택임대차보호법상 세입자가 계약갱신청구권을 행사하면 차임(월세)과 보증금의 증액은 원칙적으로 5%를 넘을 수 없어요(제7조). 갱신을 앞두고 있으면 현 계약 조건과 주변 시세를 함께 비교하세요.</p>
+            <h4>③ 반환보증·확정일자로 보증금을 지키세요</h4>
+            <p>전세 계약 후에는 전입신고와 확정일자를 챙겨 대항력·우선변제권을 갖추고, HUG·SGI 전세보증금반환보증 가입 가능 여부를 확인하세요. 보증료가 들지만 보증금을 지키는 보험이에요.</p>
+            <h4>④ 월세를 살 때는 월세세액공제 여부를 확인하세요</h4>
+            <p>무주택 세대주 등 요건을 채우면 월세 지출의 15~17%(총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도)를 연말정산에서 돌려받아요. 이 계산기의 월세 비용에는 환급분이 빠져 있어 실제 차이는 더 작을 수 있어요.</p>
+            <h4>⑤ 숨은 비용까지 넣어 비교하세요</h4>
+            <p>중개수수료, 이사비, 전세대출 보증료, 전세보증금반환보증료처럼 한 번만 나가는 비용도 2년 총액에 더해 비교하면 판단이 정확해져요.</p>
+            <p class="note">이 계산기는 세액공제·소득공제·보증료·집값 변동을 반영하지 않은 단순 비교예요.</p>
+          </div>
+        </details>
+        <details class="card acc" id="jeon-acc-faq">
+          <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body faq">
+
+            <p class="q">전세대출 이자만 비교하면 안 되나요?</p>
+            <p class="a">대출이자만 보면 보증금을 적게 넣는 월세가 유리해 보일 수 있어요. 전세 보증금 중 내 돈은 묶여서 다른 곳에 넣었다면 얻었을 기회비용이 있으니, 그 기회비용을 함께 넣어야 정확해요. 이 계산기는 기대수익률(연 %)을 양쪽에 똑같이 적용해 비교해요.</p>
+            <p class="q">기대수익률은 몇 %로 넣어야 하나요?</p>
+            <p class="a">보증금을 돌려받으면 넣어 둘 곳의 수익률이면 돼요. 파킹통장·정기예금 금리나 실제로 투자하고 있는 상품의 기대수익률을 넣으세요. 예금 금리가 3%라면 3으로 입력하면 돼요.</p>
+            <p class="q">전환율이 대출금리보다 높으면 무조건 전세가 유리한가요?</p>
+            <p class="a">전환율은 전세를 월세로 바꿨을 때 내는 월세의 비율이에요. 전환율이 전세대출 금리보다 높으면 전세대출 이자보다 월세가 더 크다는 뜻이라 전세대출이 유리한 신호예요. 다만 전세보증금 반환 위험, 집값 변동, 대출 한도·보증료도 함께 따져 보세요.</p>
+            <p class="q">전세대출을 받지 않으면 어떻게 넣나요?</p>
+            <p class="a">‘전세대출 금액’ 칸에 0을 넣으면 돼요. 그러면 전세 총비용은 전세 보증금 전액의 기회비용만 계산되고, 월세 쪽은 월세 합계와 월세 보증금의 기회비용이 계산돼요.</p>
+            <p class="q">월세세액공제는 어디에 반영되나요?</p>
+            <p class="a">이 계산기는 세액공제를 반영하지 않아요. 무주택 세대주 등 요건을 채우면 월세 지출의 15~17%(총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 1,000만 원 한도)를 소득세에서 돌려받으니, 실제로는 이 계산기보다 월세 쪽이 조금 더 유리해질 수 있어요.</p>
+          </div>
+        </details>
+        <div class="legal-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PANEL 7 · 예금·적금 세후 이자 계산기
+       ===================================================================== -->
+  <section class="panel" id="panel-sav" role="tabpanel" aria-labelledby="tab-sav" hidden>
+    <div class="layout">
+
+      <div class="col-inputs">
+        <section class="card inputs" id="sav-inputs">
+          <h2 class="card-title">내 숫자 넣기</h2>
+          <p class="card-sub">예금·적금의 세전 이자와 세금을 빼고, 손에 들어오는 세후 이자를 계산해요.</p>
+
+          <div class="fields">
+            <div class="field">
+              <div class="field-head"><span class="field-label" id="sav-kind-label">상품 유형</span><span class="field-hint">목돈 vs 매월 납입</span></div>
+              <div class="seg" role="group" aria-label="상품 유형">
+                <button class="seg-btn" type="button" data-savkind="deposit" aria-pressed="true">예금 (목돈)</button>
+                <button class="seg-btn" type="button" data-savkind="saving" aria-pressed="false">적금 (매월)</button>
+              </div>
+              <p class="field-help">예금은 목돈을 한 번에 맡기고, 적금은 매월 정해진 금액을 나눠 넣어요.</p>
+            </div>
+            <label class="field" for="sav-principal" id="sav-principal-field">
+              <span class="field-head"><span class="field-label">예치 원금</span><span class="field-hint">한 번에 맡기는 목돈</span></span>
+              <span class="input-wrap"><input id="sav-principal" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="10,000,000" aria-describedby="sav-principal-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 예치 원금 선택">
+                <button class="chip" type="button" data-target="sav-principal" data-op="add" data-val="1000000">+100만</button>
+                <button class="chip" type="button" data-target="sav-principal" data-op="add" data-val="10000000">+1,000만</button>
+                <button class="chip" type="button" data-target="sav-principal" data-op="set" data-val="30000000">3,000만</button>
+                <button class="chip" type="button" data-target="sav-principal" data-op="set" data-val="50000000">5,000만</button>
+              </div>
+              <span class="field-help" id="sav-principal-help">만기에 돌려받는 원금. 세금은 이자에만 붙어요.</span>
+            </label>
+            <label class="field" for="sav-monthly" id="sav-monthly-field" hidden>
+              <span class="field-head"><span class="field-label">월 납입액</span><span class="field-hint">매달 넣는 금액</span></span>
+              <span class="input-wrap"><input id="sav-monthly" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="500,000" aria-describedby="sav-monthly-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 월 납입액 선택">
+                <button class="chip" type="button" data-target="sav-monthly" data-op="add" data-val="100000">+10만</button>
+                <button class="chip" type="button" data-target="sav-monthly" data-op="add" data-val="500000">+50만</button>
+                <button class="chip" type="button" data-target="sav-monthly" data-op="set" data-val="500000">50만</button>
+                <button class="chip" type="button" data-target="sav-monthly" data-op="set" data-val="1000000">100만</button>
+              </div>
+              <span class="field-help" id="sav-monthly-help">매달 납입하는 금액. 원금 합계 = 월 납입액 × 개월 수예요.</span>
+            </label>
+            <label class="field" for="sav-rate">
+              <span class="field-head"><span class="field-label">연 이자율</span><span class="field-hint">연 · %</span></span>
+              <span class="input-wrap"><input id="sav-rate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="3.5" aria-describedby="sav-rate-help"><span class="suffix">%</span></span>
+              <div class="chips" role="group" aria-label="빠른 금리 선택">
+                <button class="chip" type="button" data-target="sav-rate" data-op="set" data-val="2.5">2.5%</button>
+                <button class="chip" type="button" data-target="sav-rate" data-op="set" data-val="3">3%</button>
+                <button class="chip" type="button" data-target="sav-rate" data-op="set" data-val="3.5">3.5%</button>
+                <button class="chip" type="button" data-target="sav-rate" data-op="set" data-val="4">4%</button>
+                <button class="chip" type="button" data-target="sav-rate" data-op="set" data-val="5">5%</button>
+              </div>
+              <span class="field-help" id="sav-rate-help">상품의 연 이자율(세전). 우대금리가 있으면 우대금리까지 더한 최종 금리를 넣으세요.</span>
+            </label>
+            <div class="field">
+              <div class="field-head"><span class="field-label" id="sav-term-label">기간</span><span class="field-hint" id="sav-term-hint">1년 = 12개월</span></div>
+              <div class="term-row">
+                <div class="input-wrap"><input id="sav-term" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1" aria-labelledby="sav-term-label"><span class="suffix" id="sav-term-unit">년</span></div>
+              <div class="seg" role="group" aria-label="기간 단위">
+                <button class="seg-btn" type="button" data-savunit="year" aria-pressed="true">년</button>
+                <button class="seg-btn" type="button" data-savunit="month" aria-pressed="false">개월</button>
+              </div>
+              </div>
+              <p class="field-help">단위를 바꾸면 년 ↔ 개월로 자동 환산돼요(×12 · ÷12).</p>
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-label" id="sav-mode-label">이자 방식</span><span class="field-hint">단리 vs 복리</span></div>
+              <div class="seg" role="group" aria-label="이자 방식">
+                <button class="seg-btn" type="button" data-savmode="simple" aria-pressed="true">단리</button>
+                <button class="seg-btn" type="button" data-savmode="compound" aria-pressed="false">복리</button>
+              </div>
+              <p class="field-help">단리는 원금에만 이자가 붙고, 복리는 이자에 다시 이자가 붙어요.</p>
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-label" id="sav-tax-label">이자 과세</span><span class="field-hint">세율 선택</span></div>
+              <div class="seg seg-3" role="group" aria-label="이자 과세">
+                <button class="seg-btn" type="button" data-savtax="general" aria-pressed="true">일반 15.4%</button>
+                <button class="seg-btn" type="button" data-savtax="prefer" aria-pressed="false">세금우대 9.5%</button>
+                <button class="seg-btn" type="button" data-savtax="none" aria-pressed="false">비과세 0%</button>
+              </div>
+              <p class="field-help">일반과세 = 이자소득세 14% + 지방소득세 1.4%. 세금우대·비과세는 요건을 충족하는 상품에만 적용돼요.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="sav-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
+          </div>
+          <a class="see-result" href="#sav-result" data-see-result="sav">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
+        </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="sav-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 기준 · 원 단위 절사 · 이자 과세 선택</span>
+            <span class="state" id="sav-state" data-tone="good"><i class="dot"></i><span id="sav-state-t">일반과세 15.4%</span></span>
+          </div>
+          <p class="big-label" id="sav-biglabel">세후 만기 수령액</p>
+          <p class="big" aria-live="off"><span class="num" id="sav-big">10,296,100</span><span class="unit">원</span></p>
+          <p class="result-note" id="sav-note">예치 원금 10,000,000원, 연 3.5%, 1년 단리. 세전 이자 350,000원에서 세금 53,900원을 떼고 세후 이자 296,100원을 더해 10,296,100원을 받아요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">세후 이자 (손에 들어오는 이자)</span><span class="v v-lg" id="sav-after">296,100원</span></div>
+            <div class="stat"><span class="k">세전 이자</span><span class="v" id="sav-interest">350,000원</span></div>
+            <div class="stat"><span class="k">이자 과세 (세금)</span><span class="v" id="sav-tax">53,900원</span></div>
+            <div class="stat span2"><span class="k">세후 수익률 (원금 대비 · 연환산)</span><span class="v" id="sav-yield">2.96% · 연 2.96%</span></div>
+          </div>
+          <p class="result-foot" id="sav-foot">원금 10,000,000원 × 연 3.5% × 1년 · 단리 · 일반과세 15.4% · 원 미만 절사.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="sav-copy" type="button"><span id="sav-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="sav-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="sav-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="sav-live" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="col-detail">
+        <details class="card acc" id="sav-acc-calc" open>
+          <summary><span class="sum-t">계산 과정</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body"><div class="bd" id="sav-bd"></div></div>
+        </details>
+        <details class="card acc" id="sav-acc-guide">
+          <summary><span class="sum-t">공식 기준과 계산 방법</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>예금과 적금, 이자 계산이 달라요</h4>
+            <ul>
+              <li><strong>예금(거치식)</strong> — 목돈을 한 번에 맡기고 만기에 이자를 받아요.</li>
+              <li><strong>적금(부금)</strong> — 매월 정해진 금액을 나눠 넣고 만기에 원금 합계와 이자를 받아요.</li>
+            </ul>
+
+            <h4>단리·복리 공식</h4>
+            <ul>
+              <li><strong>예금 단리</strong> — 이자 = 원금 × 연 이자율 × 기간(년)</li>
+              <li><strong>예금 복리</strong> — 이자 = 원금 × ((1 + 연 이자율)<sup>기간</sup> − 1). 이 계산기는 연 단위 복리로 계산해요.</li>
+              <li><strong>적금 단리</strong> — 이자 = 월 납입액 × 연 이자율 ÷ 12 × (개월 수 × (개월 수 + 1) ÷ 2). 먼저 넣은 돈이 더 오래 예치돼 이자가 크고, 마지막 달 납입액에는 1개월분 이자만 붙어요.</li>
+              <li><strong>적금 복리</strong> — 월 이자율 i = 연 이자율 ÷ 12로, 만기 금액 = 월 납입액 × ((1 + i)<sup>개월</sup> − 1) ÷ i 로 계산해요(월 복리).</li>
+            </ul>
+            <div class="table-wrap">
+              <table class="t">
+                <thead><tr><th>기본값 예시 (일반과세 15.4%)</th><th class="num">세전 이자</th><th class="num">세금</th><th class="num">세후 만기 수령액</th></tr></thead>
+                <tbody>
+                  <tr><td>예금 1,000만 · 연 3.5% · 1년 단리</td><td class="num">350,000원</td><td class="num">53,900원</td><td class="num">10,296,100원</td></tr>
+                  <tr><td>예금 1,000만 · 연 3.5% · 3년 단리</td><td class="num">1,050,000원</td><td class="num">161,700원</td><td class="num">10,888,300원</td></tr>
+                  <tr><td>예금 1,000만 · 연 3.5% · 3년 복리</td><td class="num">1,087,178원</td><td class="num">167,425원</td><td class="num">10,919,753원</td></tr>
+                  <tr><td>적금 월 50만 · 연 3.5% · 1년 단리</td><td class="num">113,750원</td><td class="num">17,517원</td><td class="num">6,096,233원</td></tr>
+                  <tr><td>적금 월 50만 · 연 3.5% · 1년 복리</td><td class="num">97,191원</td><td class="num">14,967원</td><td class="num">6,082,224원</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">같은 금리·기간이면 적금(월 복리)이 단리보다 세전 이자가 적어 보일 수 있어요. 적금은 매달 나눠 넣어 평균 예치 기간이 짧고, 월 복리는 월 납입액이 매달 말에 들어간다고 보고 계산하기 때문이에요. 실제 상품의 계산 방식(만기 일시지급식·월 복리식 등)은 약정서를 확인하세요.</p>
+
+            <h4>이자 과세 — 일반 15.4% · 세금우대 9.5% · 비과세 0%</h4>
+            <ul>
+              <li><strong>일반과세 15.4%</strong> — 이자소득세 14% + 지방소득세 1.4%(소득세의 10%)를 이자에서 원천징수해요.</li>
+              <li><strong>세금우대 9.5%</strong> — 세금우대종합저축 등 요건을 충족하는 상품은 9% + 0.9% = 9.5%가 적용돼요.</li>
+              <li><strong>비과세 0%</strong> — 비과세종합저축(만 65세 이상·장애인 등) 등 요건 충족 상품은 이자소득세가 없어요.</li>
+            </ul>
+            <p class="note">ISA(개인종합자산관리계좌)는 일반과세·세금우대와 다른 분리과세가 적용돼 이 계산기에선 다루지 않아요.</p>
+
+            <h4>이 계산기가 반영하지 않은 것</h4>
+            <ul>
+              <li>은행·상품별 우대금리 조건, 중도해지 이자, 만기 자동연장, 월 이자 지급 방식, 세금우대·비과세 가입 한도.</li>
+              <li>금융소득(이자+배당)이 연 2,000만 원을 넘으면 다른 소득과 합산해 종합과세돼요.</li>
+            </ul>
+            <p class="note">근거: 소득세법 제16조·제129조(이자소득 원천징수 14%), 지방세법(개인지방소득세 10%), 조세특례제한법(세금우대·비과세종합저축). 2026년 12월 기준.</p>
+          </div>
+        </details>
+        <details class="card acc" id="sav-acc-tip">
+          <summary><span class="sum-t">예금·적금 이자 더 받는 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① 비과세·세금우대 상품을 먼저 확인하세요</h4>
+            <p>비과세종합저축이나 세금우대종합저축에 해당하면 같은 금리라도 세후 이자가 일반과세(15.4%)보다 커져요. 가입 자격과 1인당 한도는 상품·가입자마다 다르니 은행에서 확인하세요.</p>
+            <h4>② 단리 vs 복리, 기간이 길수록 차이가 커져요</h4>
+            <p>1년 이내에는 차이가 작지만 3년 이상이면 복리 상품이 유리해질 수 있어요. 예금 1,000만 원·연 3.5%·3년이면 단리 세후 이자 888,300원, 복리 세후 이자 919,753원으로 31,453원 차이가 나요. 금리를 비교할 때는 세전 금리가 아니라 세후 실수령액으로 비교하세요.</p>
+            <h4>③ 중도해지하면 약정 이자보다 훨씬 적게 받아요</h4>
+            <p>적금·예금을 만기 전에 깨면 중도해지 금리(보통 연 1% 안팎)가 적용돼요. 목돈이 필요할 수 있는 기간을 피해 기간을 정하고, 여유 자금은 파킹통장 등에 나눠 두세요.</p>
+            <h4>④ 이자소득이 연 2,000만 원을 넘으면 종합과세</h4>
+            <p>금융소득(이자+배당)이 연 2,000만 원을 초과하면 다른 소득과 합산해 종합과세돼요. 목돈은 ISA·비과세 상품 등으로 나눠 분산하는 것이 유리할 수 있어요.</p>
+            <h4>⑤ 적금은 ‘세후 이자 총액’과 ‘월 납입 부담’을 함께 보세요</h4>
+            <p>적금은 월 납입액 × 개월 수로 원금이 쌓이므로, 금리만 보지 말고 만기 때 손에 들어오는 세후 이자 총액과 매달 낼 수 있는 금액을 같이 따져 보세요.</p>
+            <p class="note">이 계산기는 만기까지 유지했을 때의 세후 이자만 계산하며, 우대금리·중도해지·종합과세·ISA는 반영하지 않아요.</p>
+          </div>
+        </details>
+        <details class="card acc" id="sav-acc-faq">
+          <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body faq">
+
+            <p class="q">예금과 적금 중 뭐가 이자가 더 많나요?</p>
+            <p class="a">같은 금리·기간이라면 목돈을 한 번에 넣는 예금의 이자가 더 많아요. 적금은 매달 나눠 넣어 평균 예치 기간이 짧기 때문이에요. 예금 1,000만 원·연 3.5%·1년 단리 세전 이자는 350,000원이고, 적금 월 50만 원이면 113,750원이에요.</p>
+            <p class="q">일반과세 15.4%는 어떻게 계산되나요?</p>
+            <p class="a">이자소득세 14%와 지방소득세(소득세의 10%) 1.4%를 합친 15.4%를 이자에서 원천징수해요. 세후 이자 = 세전 이자 × (1 − 0.154)예요.</p>
+            <p class="q">세금우대·비과세는 아무나 받을 수 있나요?</p>
+            <p class="a">세금우대(9.5%)는 요건을 충족하는 세금우대종합저축 등에만, 비과세(0%)는 만 65세 이상·장애인 등이 가입하는 비과세종합저축 등에만 적용돼요. 상품 설명서와 은행에서 확인하세요.</p>
+            <p class="q">복리 적금은 이자를 어떻게 계산하나요?</p>
+            <p class="a">이 계산기는 복리 적금을 월 복리(월 이자율 = 연 이자율 ÷ 12)로 계산해요. 실제 은행 상품은 만기 일시지급식·월 복리식 등 상품마다 계산 방식이 다르니 약정서의 만기 지급액을 확인하세요.</p>
+            <p class="q">중도해지 이자도 계산할 수 있나요?</p>
+            <p class="a">이 계산기는 만기까지 유지했을 때의 세후 이자만 계산해요. 중도해지하면 상품별 중도해지 금리가 적용돼 훨씬 적은 이자를 받을 수 있어요.</p>
+          </div>
+        </details>
+        <div class="legal-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PANEL 8 · 주휴수당·알바 실수령 계산기
+       ===================================================================== -->
+  <section class="panel" id="panel-alb" role="tabpanel" aria-labelledby="tab-alb" hidden>
+    <div class="layout">
+
+      <div class="col-inputs">
+        <section class="card inputs" id="alb-inputs">
+          <h2 class="card-title">내 숫자 넣기</h2>
+          <p class="card-sub">시급과 주간 근무시간으로 주휴수당 발생 여부와 월 예상 실수령액을 계산해요.</p>
+
+          <div class="fields">
+            <label class="field" for="alb-hourly">
+              <span class="field-head"><span class="field-label">시급</span><span class="field-hint">2026 최저임금 10,320원</span></span>
+              <span class="input-wrap"><input id="alb-hourly" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="10,320" aria-describedby="alb-hourly-help"><span class="suffix">원</span></span>
+              <div class="chips" role="group" aria-label="빠른 시급 선택">
+                <button class="chip" type="button" data-target="alb-hourly" data-op="set" data-val="10320">최저 10,320</button>
+                <button class="chip" type="button" data-target="alb-hourly" data-op="set" data-val="11000">11,000</button>
+                <button class="chip" type="button" data-target="alb-hourly" data-op="set" data-val="12000">12,000</button>
+                <button class="chip" type="button" data-target="alb-hourly" data-op="set" data-val="15000">15,000</button>
+              </div>
+              <span class="field-help" id="alb-hourly-help">근로계약서에 적힌 시급(세전). 2026년 최저임금은 시간급 10,320원이에요.</span>
+            </label>
+            <label class="field" for="alb-hours">
+              <span class="field-head"><span class="field-label">주간 근무시간</span><span class="field-hint">1주 총 근로시간</span></span>
+              <span class="input-wrap"><input id="alb-hours" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="15" aria-describedby="alb-hours-help"><span class="suffix">시간</span></span>
+              <div class="chips" role="group" aria-label="빠른 주간 근무시간 선택">
+                <button class="chip" type="button" data-target="alb-hours" data-op="set" data-val="10">10시간</button>
+                <button class="chip" type="button" data-target="alb-hours" data-op="set" data-val="15">15시간</button>
+                <button class="chip" type="button" data-target="alb-hours" data-op="set" data-val="20">20시간</button>
+                <button class="chip" type="button" data-target="alb-hours" data-op="set" data-val="30">30시간</button>
+                <button class="chip" type="button" data-target="alb-hours" data-op="set" data-val="40">40시간</button>
+              </div>
+              <span class="field-help" id="alb-hours-help">1주 동안 일하는 총 시간(소정근로시간). 15시간 이상이면 주휴수당이 발생해요.</span>
+            </label>
+            <div class="field">
+              <div class="field-head"><span class="field-label" id="alb-mode-label">공제 방식</span><span class="field-hint">4대보험 · 3.3% · 공제 없음</span></div>
+              <div class="seg seg-3" role="group" aria-label="공제 방식">
+                <button class="seg-btn" type="button" data-albmode="ins" aria-pressed="true">4대보험</button>
+                <button class="seg-btn" type="button" data-albmode="biz" aria-pressed="false">3.3% 사업소득</button>
+                <button class="seg-btn" type="button" data-albmode="none" aria-pressed="false">공제 없음</button>
+              </div>
+              <p class="field-help">주 15시간 이상 알바는 원칙적으로 4대보험 대상이에요. 프리랜서로 3.3%만 떼는 경우나 공제가 없는 현금 알바는 해당 버튼을 고르세요.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="alb-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
+          </div>
+          <a class="see-result" href="#alb-result" data-see-result="alb">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
+        </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="alb-result">
+          <div class="result-top">
+            <span class="eyebrow">2026 최저임금 10,320원 기준 · 주 15시간 요건</span>
+            <span class="state" id="alb-state" data-tone="good"><i class="dot"></i><span id="alb-state-t">주휴수당 발생</span></span>
+          </div>
+          <p class="big-label" id="alb-biglabel">월 예상 실수령액</p>
+          <p class="big" aria-live="off"><span class="num" id="alb-big">728,737</span><span class="unit">원</span></p>
+          <p class="result-note" id="alb-note">주 15시간 이상이라 주휴수당이 발생해요. 월 급여 합계(세전) 807,170원에서 4대보험 등 78,433원을 빼면 728,737원이에요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">월 급여 합계 (세전 · 주휴수당 포함)</span><span class="v v-lg" id="alb-gross">807,170원</span></div>
+            <div class="stat"><span class="k">주휴수당 (월)</span><span class="v" id="alb-allowance-month">134,528원</span></div>
+            <div class="stat"><span class="k">공제 합계 (4대보험·세금)</span><span class="v" id="alb-deduction">78,433원</span></div>
+            <div class="stat span2"><span class="k">주휴수당 (주)</span><span class="v" id="alb-allowance-week">30,960원</span></div>
+          </div>
+          <p class="result-foot" id="alb-foot">주휴 3시간 · 월 소정근로 65.2시간 · 4대보험 공제 · 원 미만 절사.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="alb-copy" type="button"><span id="alb-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="alb-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="alb-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="alb-live" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="col-detail">
+        <details class="card acc" id="alb-acc-calc" open>
+          <summary><span class="sum-t">계산 과정</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body"><div class="bd" id="alb-bd"></div></div>
+        </details>
+        <details class="card acc" id="alb-acc-guide">
+          <summary><span class="sum-t">공식 기준과 계산 방법</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>주휴수당이란?</h4>
+            <p>근로기준법 제55조는 사용자가 1주일 동안 소정의 근로일수를 개근한 근로자에게 1주에 평균 1회 이상의 유급휴일(주휴일)을 주어야 한다고 정하고 있어요. 이 유급휴일의 대가가 주휴수당이에요.</p>
+            <ul>
+              <li><strong>요건</strong> — ① 1주 소정근로시간 15시간 이상(근로기준법 시행령 제30조) ② 소정근로일 개근 ③ 다음 주에도 근로가 예정돼 있을 것.</li>
+              <li><strong>주휴시간</strong> = (1주 소정근로시간 ÷ 40) × 8시간 (최대 8시간). 주 15시간이면 3시간, 주 20시간이면 4시간, 주 40시간 이상이면 8시간이에요.</li>
+            </ul>
+
+            <h4>주휴수당과 월 급여 계산</h4>
+            <ul>
+              <li><strong>주휴수당(주)</strong> = 시급 × 주휴시간</li>
+              <li><strong>월 소정근로시간</strong> = 1주 근무시간 × 4.345주 (365일 ÷ 12개월 ÷ 7일 ≈ 4.345주)</li>
+              <li><strong>월 급여</strong> = 시급 × 주간 근무시간 × 4.345주</li>
+              <li><strong>월 주휴수당</strong> = 주휴수당(주) × 4.345주</li>
+              <li><strong>월 합계(세전)</strong> = 월 급여 + 월 주휴수당</li>
+            </ul>
+            <p>예: 시급 10,320원(2026년 최저임금), 주 15시간이면 주휴 3시간 → 주휴수당 주 30,960원, 월 기본급 672,642원 + 월 주휴수당 134,528원 = 월 807,170원(세전)이에요.</p>
+
+            <h4>4대보험·세금 공제 방식 3가지</h4>
+            <ul>
+              <li><strong>4대보험(근로자 부담, 2026년)</strong> — 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%(건강보험료 기준), 고용보험 0.9%와 소득세·지방소득세(근로소득 간이세액표 근사). 주 15시간 미만 초단시간 근로자는 4대보험 원칙적 미가입이에요.</li>
+              <li><strong>3.3% 사업소득</strong> — 프리랜서·특수고용 형태처럼 소득세 3% + 지방소득세 0.3%만 떼는 경우예요.</li>
+              <li><strong>공제 없음</strong> — 현금·일용 아르바이트처럼 공제가 없는 경우예요.</li>
+            </ul>
+
+            <h4>이 계산기가 반영하지 않은 것</h4>
+            <ul>
+              <li>실제 소정근로일 개근 여부, 연장·야간·휴일수당(가산수당), 식대·상여 등 부가 급여, 회사의 실제 원천징수 방식.</li>
+              <li>2026년 최저임금(시간급 10,320원)보다 낮은 시급이면 안내 문구가 표시돼요.</li>
+            </ul>
+            <p class="note">근거: 근로기준법 제55조, 근로기준법 시행령 제30조, 2026년 최저임금 고시(시간급 10,320원), 국민연금·건강보험·고용보험 관련 법령. 2026년 12월 기준.</p>
+          </div>
+        </details>
+        <details class="card acc" id="alb-acc-tip">
+          <summary><span class="sum-t">주휴수당·알바 활용 팁</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body">
+
+            <h4>① ‘주 15시간’ 경계에서 근무시간을 정하세요</h4>
+            <p>주 14시간이면 주휴수당이 0원, 15시간이면 발생해요. 시급 10,320원 기준으로 주 15시간이면 월 주휴수당이 134,528원이에요. 근무표를 짤 때 이 경계를 확인하세요.</p>
+            <h4>② 주휴수당은 시급과 별도로 받는 돈이에요</h4>
+            <p>급여명세서에 주휴수당이 빠져 있다면 요구할 수 있어요. 받지 못했다면 고용노동부 고객상담센터(1350)에 상담하거나 사업장을 관할하는 지방고용노동청에 진정할 수 있어요.</p>
+            <h4>③ 4대보험료가 떼지면 급여명세서를 확인하세요</h4>
+            <p>주 15시간 이상 근무하면 원칙적으로 4대보험 적용 대상이에요. 4대보험을 떼고 나면 실수령액이 생각보다 적을 수 있으니 이 계산기로 미리 확인하세요.</p>
+            <h4>④ 3.3% 프리랜서와 4대보험 알바를 비교해 보세요</h4>
+            <p>같은 시급·시간이면 3.3% 사업소득이 당장 받는 돈은 많아 보일 수 있어요. 다만 국민연금·건강보험 가입 기간이 인정되지 않아 나중에 불리할 수 있어요.</p>
+            <h4>⑤ 2026년 최저임금은 시급 10,320원이에요</h4>
+            <p>최저임금보다 낮은 시급을 제시받았다면 최저임금법 위반일 수 있어요. 고용노동부 고객상담센터(1350)로 상담해 보세요.</p>
+            <p class="note">이 계산기는 평균적인 근무시간을 기준으로 한 예상치이며, 실제 급여는 근로계약서·급여명세서를 기준으로 확인하세요.</p>
+          </div>
+        </details>
+        <details class="card acc" id="alb-acc-faq">
+          <summary><span class="sum-t">자주 묻는 질문</span><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></summary>
+          <div class="acc-body faq">
+
+            <p class="q">주 15시간 미만인데 주휴수당을 받을 수 있나요?</p>
+            <p class="a">아니요. 근로기준법 시행령 제30조에 따라 1주 소정근로시간이 15시간 미만인 근로자는 주휴수당 대상이 아니에요. 주 15시간 이상이고 소정근로일을 개근하며 다음 주에도 근무가 예정돼 있으면 주휴수당이 발생해요.</p>
+            <p class="q">주휴수당은 얼마인가요?</p>
+            <p class="a">주휴수당(주) = 시급 × 주휴시간이고, 주휴시간은 (주간 근무시간 ÷ 40) × 8시간이에요. 시급 10,320원·주 15시간이면 주휴 3시간 → 주 30,960원, 월 환산(4.345주) 134,528원이에요.</p>
+            <p class="q">가끔 결근하면 주휴수당을 못 받나요?</p>
+            <p class="a">주휴수당은 소정근로일을 개근해야 생겨요. 한 주에 결근이 있으면 그 주의 주휴수당은 발생하지 않아요. 지각·조퇴는 개근으로 보는 것이 일반적이지만 사업장 규정을 확인하세요.</p>
+            <p class="q">알바도 4대보험을 내나요?</p>
+            <p class="a">주 15시간 이상 근무하면 원칙적으로 4대보험(국민연금·건강보험·고용보험·산재보험) 적용 대상이에요. 사업장에서 신고·가입 여부를 확인하고, 급여명세서의 공제 내역을 확인하세요.</p>
+            <p class="q">월 예상 실수령액은 왜 실제 급여와 다를 수 있나요?</p>
+            <p class="a">이 계산기는 한 달을 평균 4.345주(365 ÷ 12 ÷ 7)로 환산하고, 세금은 연간 기준 간이세액표 근사치로 계산해요. 실제 급여는 월별 근무일수, 연장·야간·휴일수당, 식대·상여, 회사의 원천징수 방식에 따라 달라질 수 있어요.</p>
+          </div>
+        </details>
+        <div class="legal-slot"></div>
+      </div>
+    </div>
+  </section>
+
   <footer class="sitefoot">
     <div class="sitefoot-grid">
       <div>
@@ -1822,6 +2679,9 @@ table.t .num{text-align:right;white-space:nowrap}
           <li><a href="#unemployment">실업급여 계산기</a></li>
           <li><a href="#salary">월급 실수령액 계산기</a></li>
           <li><a href="#loan">대출 이자 계산기</a></li>
+          <li><a href="#jeon">전세 vs 월세 비교 계산기</a></li>
+          <li><a href="#sav">예금·적금 세후 이자 계산기</a></li>
+          <li><a href="#alb">주휴수당·알바 실수령 계산기</a></li>
         </ul>
       </nav>
       <nav aria-label="가이드">
@@ -1844,7 +2704,7 @@ table.t .num{text-align:right;white-space:nowrap}
         </ul>
       </nav>
     </div>
-    <p class="sitefoot-legal">© 2026 머니1초 · 세금·환급 1초 계산기 (money1sec.com) · 문의 contact@money1sec.com<br>이 사이트의 계산 결과와 가이드 내용은 2026년 공개된 세법·요율을 바탕으로 한 참고용 정보이며, 세무·법률·노무·금융 자문이 아닙니다. 신고·신청 전에는 반드시 국세청·고용노동부·금융기관 등 공식 기관의 안내를 확인하세요.</p>
+    <p class="sitefoot-legal">© 2026 머니1초 · 세금·환급 1초 계산기 (money1sec.com) · 문의 seonwoo8609@gmail.com<br>이 사이트의 계산 결과와 가이드 내용은 2026년 공개된 세법·요율을 바탕으로 한 참고용 정보이며, 세무·법률·노무·금융 자문이 아닙니다. 신고·신청 전에는 반드시 국세청·고용노동부·금융기관 등 공식 기관의 안내를 확인하세요.</p>
   </footer>
 </div>
 
@@ -1884,7 +2744,7 @@ table.t .num{text-align:right;white-space:nowrap}
       <h4>4. 접속 기록과 쿠키</h4>
       <p>이 계산기 운영자는 이 페이지에서 개인을 식별하는 접속 기록을 수집하지 않으며, 이 페이지 자체는 쿠키를 사용하지 않습니다. 다만 사이트에 제3자 광고(예: Google AdSense)가 게재되는 경우 광고 사업자가 맞춤형 광고 제공을 위해 쿠키를 사용할 수 있습니다. 이용자는 구글 광고 설정(adssettings.google.com)에서 맞춤 광고를 해제할 수 있습니다.</p>
       <h4>5. 문의</h4>
-      <p>개인정보 관련 문의: contact@money1sec.com</p>
+      <p>개인정보 관련 문의: seonwoo8609@gmail.com</p>
       <p>이 방침이 바뀌면 이 페이지에 공지합니다.</p>
     </div>
   </details>
@@ -2381,6 +3241,127 @@ table.t .num{text-align:right;white-space:nowrap}
     return out;
   }
 
+
+  /* ---------- 전세 vs 월세 손익 비교 ---------- */
+
+  function calcJeonse(o) {
+    o = o || {};
+    var depositJeon = Math.max(0, Number(o.depositJeon) || 0);
+    var loanReq = Math.max(0, Number(o.loan) || 0);
+    var loan = Math.min(loanReq, depositJeon);
+    var loanRate = clamp(Number(o.loanRate) || 0, 0, 100);
+    var depositWolse = Math.max(0, Number(o.depositWolse) || 0);
+    var rent = Math.max(0, Number(o.rent) || 0);
+    var yieldRate = clamp(Number(o.yieldRate) || 0, 0, 100);
+    var years = clamp(Number(o.years) || 0, 0, 50);
+    var months = Math.round(years * 12);
+    var own = Math.max(0, depositJeon - loan);
+    var jeonLoanInt = loan * loanRate / 100 * years;
+    var jeonOpp = own * yieldRate / 100 * years;
+    var jeonTotal = jeonLoanInt + jeonOpp;
+    var wolseOpp = depositWolse * yieldRate / 100 * years;
+    var wolseRent = rent * 12 * years;
+    var wolseTotal = wolseRent + wolseOpp;
+    var diff = jeonTotal - wolseTotal;
+    var gap = depositJeon - depositWolse;
+    var conv = gap > 0 ? (rent * 12 / gap * 100) : 0;
+    var breakEvenRent = months > 0 ? Math.max(0, (jeonTotal - wolseOpp) / months) : 0;
+    var valid = depositJeon > 0 && years > 0 && (rent > 0 || depositWolse > 0);
+    var winner = 'equal';
+    if (valid) { if (diff > 1) winner = 'wolse'; else if (diff < -1) winner = 'jeon'; }
+    return {
+      depositJeon: depositJeon, loan: loan, loanReq: loanReq, loanClamped: loanReq > depositJeon,
+      loanRate: loanRate, depositWolse: depositWolse, rent: rent, yieldRate: yieldRate,
+      years: years, months: months, own: own,
+      jeonLoanInt: jeonLoanInt, jeonOpp: jeonOpp, jeonTotal: jeonTotal,
+      wolseOpp: wolseOpp, wolseRent: wolseRent, wolseTotal: wolseTotal,
+      diff: diff, diffAbs: Math.abs(diff), monthlyDiff: months > 0 ? Math.abs(diff) / months : 0,
+      conv: conv, breakEvenRent: breakEvenRent, valid: valid, winner: winner
+    };
+  }
+
+  /* ---------- 예금·적금 세후 이자 ---------- */
+
+  var SAV = { GENERAL: 0.154, PREFER: 0.095, NONE: 0 };
+
+  function calcSavings(o) {
+    o = o || {};
+    var kind = o.kind === 'saving' ? 'saving' : 'deposit';
+    var mode = o.mode === 'compound' ? 'compound' : 'simple';
+    var taxKey = (o.tax === 'prefer' || o.tax === 'none') ? o.tax : 'general';
+    var amount = Math.max(0, Number(o.amount) || 0);   // 예금: 예치 원금 / 적금: 월 납입액
+    var rate = clamp(Number(o.rate) || 0, 0, 100);
+    var unit = o.unit === 'month' ? 'month' : 'year';
+    var term = Math.max(0, Math.floor(Number(o.term) || 0));
+    var months = Math.min(1200, unit === 'year' ? term * 12 : term);
+    var years = months / 12;
+    var r = rate / 100;
+    var principal = kind === 'saving' ? amount * months : amount;
+    var interest = 0;
+    if (months > 0 && amount > 0) {
+      if (kind === 'deposit') {
+        interest = mode === 'compound' ? amount * (Math.pow(1 + r, years) - 1) : amount * r * years;
+      } else if (mode === 'compound') {
+        var i = r / 12;
+        interest = i > 0 ? amount * ((Math.pow(1 + i, months) - 1) / i) - amount * months : 0;
+      } else {
+        interest = amount * r / 12 * (months * (months + 1) / 2);
+      }
+    }
+    interest = Math.floor(interest + 1e-9);
+    var taxRate = taxKey === 'prefer' ? SAV.PREFER : (taxKey === 'none' ? SAV.NONE : SAV.GENERAL);
+    var tax = Math.floor(interest * taxRate + 1e-9);
+    var afterTax = interest - tax;
+    var total = principal + afterTax;
+    var yieldPct = principal > 0 ? afterTax / principal * 100 : 0;
+    var annualPct = years > 0 ? yieldPct / years : 0;
+    return {
+      kind: kind, mode: mode, taxKey: taxKey, taxRate: taxRate, amount: amount, rate: rate,
+      unit: unit, term: term, months: months, years: years, principal: principal,
+      interest: interest, tax: tax, afterTax: afterTax, total: total,
+      yieldPct: yieldPct, annualPct: annualPct, valid: amount > 0 && months > 0
+    };
+  }
+
+  /* ---------- 주휴수당·알바 실수령 ---------- */
+
+  var ALB = { WEEKS_PER_MONTH: 365 / 12 / 7, MIN_WAGE: 10320, WEEK_MIN: 15, WEEK_FULL: 40, DAY_HOURS: 8 };
+
+  function calcAlba(o) {
+    o = o || {};
+    var hourly = Math.max(0, Number(o.hourly) || 0);
+    var weekly = clamp(Number(o.weeklyHours) || 0, 0, 168);
+    var payMode = o.mode === 'biz' ? 'biz' : (o.mode === 'none' ? 'none' : 'ins');
+    var W = ALB.WEEKS_PER_MONTH;
+    var eligible = weekly >= ALB.WEEK_MIN;
+    var weeklyAllowanceHours = eligible ? (Math.min(weekly, ALB.WEEK_FULL) / ALB.WEEK_FULL) * ALB.DAY_HOURS : 0;
+    var weeklyAllowance = Math.floor(hourly * weeklyAllowanceHours + 1e-9);
+    var monthlyAllowance = Math.floor(hourly * weeklyAllowanceHours * W + 1e-9);
+    var monthlyBase = Math.floor(hourly * weekly * W + 1e-9);
+    var monthlyGross = monthlyBase + monthlyAllowance;
+    var deduction = 0, insurance = 0, tax = 0, payout = null;
+    if (monthlyGross > 0) {
+      if (payMode === 'ins') {
+        payout = calcNetPay({ mode: 'month', month: monthlyGross, meal: 0, dependents: 1 });
+        insurance = payout.insurance;
+        tax = payout.taxTotal;
+        deduction = payout.totalDeduction;
+      } else if (payMode === 'biz') {
+        tax = Math.floor(monthlyGross * 0.033 + 1e-9);
+        deduction = tax;
+      }
+    }
+    var net = Math.max(0, monthlyGross - deduction);
+    return {
+      hourly: hourly, weekly: weekly, payMode: payMode, eligible: eligible,
+      weeksPerMonth: W, monthlyHours: weekly * W,
+      weeklyAllowanceHours: weeklyAllowanceHours, weeklyAllowance: weeklyAllowance,
+      monthlyAllowance: monthlyAllowance, monthlyBase: monthlyBase, monthlyGross: monthlyGross,
+      deduction: deduction, insurance: insurance, tax: tax, net: net, payout: payout,
+      valid: hourly > 0 && weekly > 0, belowMinWage: hourly > 0 && hourly < ALB.MIN_WAGE
+    };
+  }
+
   root.TaxEngine = {
     earnedIncomeDeduction: earnedIncomeDeduction,
     earnedCreditLimit: earnedCreditLimit,
@@ -2395,8 +3376,12 @@ table.t .num{text-align:right;white-space:nowrap}
     calcUnemployment: calcUnemployment,
     calcNetPay: calcNetPay,
     calcLoan: calcLoan,
+    calcJeonse: calcJeonse,
+    calcSavings: calcSavings,
+    calcAlba: calcAlba,
     PAY: PAY,
-    UN: UN, UN_DAYS: UN_DAYS, UN_BAND_LABEL: UN_BAND_LABEL
+    UN: UN, UN_DAYS: UN_DAYS, UN_BAND_LABEL: UN_BAND_LABEL,
+    SAV: SAV, ALB: ALB
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -3310,7 +4295,10 @@ table.t .num{text-align:right;white-space:nowrap}
     se: { hire: '2023-12-21', leave: '2026-12-21', payMode: 'same', payMonth: 3000000, payYear: 36000000, payM1: '', payM2: '', payM3: '', bonus: 3600000 },
     un: { age: 'under50', band: 'y1_3', pay: 3600000, payMode: 'same', payYear: 43200000 },
     pay: { mode: 'year', year: 45000000, month: 3750000, meal: 200000, dependents: 1 },
-    loan: { principal: 100000000, rate: 5, term: 5, termUnit: 'year', method: 'equal' }
+    loan: { principal: 100000000, rate: 5, term: 5, termUnit: 'year', method: 'equal' },
+    jeon: { depositJeon: 300000000, loan: 200000000, loanRate: 3.5, depositWolse: 30000000, rent: 1000000, yieldRate: 3, years: 2 },
+    sav: { kind: 'deposit', principal: 10000000, monthly: 500000, rate: 3.5, term: 1, unit: 'year', mode: 'simple', tax: 'general' },
+    alb: { hourly: 10320, weeklyHours: 15, mode: 'ins' }
   };
   var ZERO_DEMO = { gross: 32000000, prepaid: 900000, dependents: 0, rent: 8400000, card: 12000000, children: 0, pension: '', special: '' };
 
@@ -3319,7 +4307,10 @@ table.t .num{text-align:right;white-space:nowrap}
     se: Object.assign({}, D.se),
     un: Object.assign({}, D.un),
     pay: Object.assign({}, D.pay),
-    loan: Object.assign({}, D.loan)
+    loan: Object.assign({}, D.loan),
+    jeon: Object.assign({}, D.jeon),
+    sav: Object.assign({}, D.sav),
+    alb: Object.assign({}, D.alb)
   };
 
   function numOrNull(v) {
@@ -3370,6 +4361,20 @@ table.t .num{text-align:right;white-space:nowrap}
     var lut = numOrNull(store.get('tch.loan.term')); if (lut !== null) st.loan.term = Math.min(1200, Math.floor(lut));
     var luu = store.get('tch.loan.termUnit'); if (luu === 'year' || luu === 'month') st.loan.termUnit = luu;
     var lum = store.get('tch.loan.method'); if (lum === 'equal' || lum === 'principal' || lum === 'bullet') st.loan.method = lum;
+    // 전세 vs 월세
+    ['depositJeon', 'loan', 'depositWolse', 'rent', 'years'].forEach(function (k) { var v = numOrNull(store.get('tch.jeon.' + k)); if (v !== null) st.jeon[k] = v; });
+    ['loanRate', 'yieldRate'].forEach(function (k) { var v = store.get('tch.jeon.' + k); if (v !== null && isFinite(Number(v)) && Number(v) >= 0) st.jeon[k] = Math.min(100, Number(v)); });
+    // 예금·적금
+    ['principal', 'monthly', 'term'].forEach(function (k) { var v = numOrNull(store.get('tch.sav.' + k)); if (v !== null) st.sav[k] = v; });
+    var svr = store.get('tch.sav.rate'); if (svr !== null && isFinite(Number(svr)) && Number(svr) >= 0) st.sav.rate = Math.min(100, Number(svr));
+    var svk = store.get('tch.sav.kind'); if (svk === 'deposit' || svk === 'saving') st.sav.kind = svk;
+    var svm = store.get('tch.sav.mode'); if (svm === 'simple' || svm === 'compound') st.sav.mode = svm;
+    var svt = store.get('tch.sav.tax'); if (svt === 'general' || svt === 'prefer' || svt === 'none') st.sav.tax = svt;
+    var svu = store.get('tch.sav.unit'); if (svu === 'year' || svu === 'month') st.sav.unit = svu;
+    // 주휴수당·알바
+    var alh = numOrNull(store.get('tch.alb.hourly')); if (alh !== null) st.alb.hourly = alh;
+    var alw = numOrNull(store.get('tch.alb.weeklyHours')); if (alw !== null) st.alb.weeklyHours = Math.min(168, alw);
+    var alm = store.get('tch.alb.mode'); if (alm === 'ins' || alm === 'biz' || alm === 'none') st.alb.mode = alm;
   })();
 
   /* ---------- elements ---------- */
@@ -3423,11 +4428,35 @@ table.t .num{text-align:right;white-space:nowrap}
     methodBtns: $$('.seg-btn[data-method]'), termUnitBtns: $$('.seg-btn[data-termunit]'),
     methodHelp: $('#loan-method-help'), reset: $('#loan-reset')
   };
+  var jeon = {
+    panel: $('#panel-jeon'), state: $('#jeon-state'), stateT: $('#jeon-state-t'), bigLabel: $('#jeon-biglabel'),
+    big: $('#jeon-big'), note: $('#jeon-note'), jeonTotal: $('#jeon-jeon-total'), wolseTotal: $('#jeon-wolse-total'),
+    conv: $('#jeon-conv'), breakEven: $('#jeon-breakeven'), foot: $('#jeon-foot'), bd: $('#jeon-bd'), live: $('#jeon-live'),
+    depositJeon: $('#jeon-deposit'), loan: $('#jeon-loan'), loanRate: $('#jeon-loan-rate'),
+    depositWolse: $('#jeon-wdeposit'), rent: $('#jeon-rent'), yieldRate: $('#jeon-yield'), years: $('#jeon-years'), reset: $('#jeon-reset')
+  };
+  var sav = {
+    panel: $('#panel-sav'), state: $('#sav-state'), stateT: $('#sav-state-t'), bigLabel: $('#sav-biglabel'),
+    big: $('#sav-big'), note: $('#sav-note'), after: $('#sav-after'), interest: $('#sav-interest'), tax: $('#sav-tax'),
+    yield: $('#sav-yield'), foot: $('#sav-foot'), bd: $('#sav-bd'), live: $('#sav-live'),
+    principal: $('#sav-principal'), monthly: $('#sav-monthly'), rate: $('#sav-rate'), term: $('#sav-term'),
+    termUnitLabel: $('#sav-term-unit'), termHint: $('#sav-term-hint'),
+    principalField: $('#sav-principal-field'), monthlyField: $('#sav-monthly-field'),
+    kindBtns: $$('.seg-btn[data-savkind]'), unitBtns: $$('.seg-btn[data-savunit]'),
+    modeBtns: $$('.seg-btn[data-savmode]'), taxBtns: $$('.seg-btn[data-savtax]'), reset: $('#sav-reset')
+  };
+  var alb = {
+    panel: $('#panel-alb'), state: $('#alb-state'), stateT: $('#alb-state-t'), bigLabel: $('#alb-biglabel'),
+    big: $('#alb-big'), note: $('#alb-note'), gross: $('#alb-gross'), allowanceMonth: $('#alb-allowance-month'),
+    deduction: $('#alb-deduction'), allowanceWeek: $('#alb-allowance-week'), foot: $('#alb-foot'),
+    bd: $('#alb-bd'), live: $('#alb-live'), hourly: $('#alb-hourly'), hours: $('#alb-hours'),
+    modeBtns: $$('.seg-btn[data-albmode]'), reset: $('#alb-reset')
+  };
   var minibar = $('#minibar'), mbLabel = $('#mb-label'), mbVal = $('#mb-val'), mbState = $('#mb-state'), mbStateT = $('#mb-state-t');
 
   /* ---------- helpers ---------- */
   // HTML에 미리 적어 둔 기본값에서 롤링 시작점을 맞춰 첫 화면이 0에서 튀지 않게 함
-  [ye.big, se.big, un.big, pay.big, loan.big].forEach(function (el) {
+  [ye.big, se.big, un.big, pay.big, loan.big, jeon.big, sav.big, alb.big].forEach(function (el) {
     var n = Number(String(el.textContent).replace(/[^0-9]/g, ''));
     el._shown = isFinite(n) ? n : 0;
   });
@@ -3645,8 +4674,8 @@ table.t .num{text-align:right;white-space:nowrap}
   }
 
   /* ---------- mini bar info ---------- */
-  var mini = { ye: null, se: null, un: null, pay: null, loan: null };
-  var last = { ye: null, se: null, un: null, pay: null, loan: null };
+  var mini = { ye: null, se: null, un: null, pay: null, loan: null, jeon: null, sav: null, alb: null };
+  var last = { ye: null, se: null, un: null, pay: null, loan: null, jeon: null, sav: null, alb: null };
   function updateMini() {
     if (!minibar) return;
     if (window.innerWidth >= 980 || !activeTab) { minibar.classList.remove('on'); return; }
@@ -3655,7 +4684,8 @@ table.t .num{text-align:right;white-space:nowrap}
     var inp = panel.querySelector('.inputs');
     if (!res || !inp) { minibar.classList.remove('on'); return; }
     var rr = res.getBoundingClientRect();
-    var tabsRect = tabs && tabs[0] ? tabs[0].getBoundingClientRect() : null;
+    var tabsBox = document.querySelector('.tabs');
+    var tabsRect = tabsBox ? tabsBox.getBoundingClientRect() : null;
     var tabsGone = !tabsRect || tabsRect.bottom < 8;
     var resVisible = rr.bottom > 8 && rr.top < window.innerHeight - 8;
     // 입력이 먼저·결과가 아래인 모바일 흐름: 탭이 화면 위로 지나갔고 결과 카드가 화면에 없을 때만
@@ -4277,6 +5307,356 @@ table.t .num{text-align:right;white-space:nowrap}
     });
   }
 
+
+  /* ---------- 전세 vs 월세 render ---------- */
+  function jeonBreakdown(r) {
+    if (!r.valid) return '<p class="bd-note">전세 보증금·월세·거주 기간을 입력하면 계산 과정이 여기에 표시돼요.</p>';
+    var yrs = fmtRate(r.years);
+    var h = '';
+    h += bdHead('① 전세 총비용 (' + yrs + '년)');
+    h += bdRow('전세 보증금', fmtW(r.depositJeon));
+    h += bdRow('전세대출 금액 (연 ' + fmtRate(r.loanRate) + '%)', fmtW(r.loan), 'sub');
+    h += bdRow('전세 자기자본 (보증금 − 대출)', fmtW(r.own), 'sub');
+    h += bdRow('전세대출 이자 (' + fmtW(r.loan) + ' × ' + fmtRate(r.loanRate) + '% × ' + yrs + '년)', fmtW(r.jeonLoanInt), 'sub');
+    h += bdRow('자기자본 기회비용 (' + fmtW(r.own) + ' × ' + fmtRate(r.yieldRate) + '% × ' + yrs + '년)', fmtW(r.jeonOpp), 'sub');
+    h += bdRow('전세 총비용', fmtW(r.jeonTotal), 'total');
+
+    h += bdHead('② 월세 총비용 (' + yrs + '년)');
+    h += bdRow('월세 보증금', fmtW(r.depositWolse));
+    h += bdRow('월세 합계 (' + fmtW(r.rent) + ' × 12 × ' + yrs + '년)', fmtW(r.wolseRent), 'sub');
+    h += bdRow('보증금 기회비용 (' + fmtW(r.depositWolse) + ' × ' + fmtRate(r.yieldRate) + '% × ' + yrs + '년)', fmtW(r.wolseOpp), 'sub');
+    h += bdRow('월세 총비용', fmtW(r.wolseTotal), 'total');
+
+    h += bdHead('③ 비교');
+    h += bdRow('전세 − 월세 차이', (r.diff > 0 ? '+' : '') + fmtW(r.diff), 'total');
+    h += bdRow('월 환산 차이', fmtW(r.monthlyDiff), 'sub');
+    if (r.depositJeon > r.depositWolse) {
+      h += bdRow('전월세 전환율 = 월세 × 12 ÷ (전세보증금 − 월세보증금)', (Math.round(r.conv * 100) / 100).toFixed(2) + '%', 'total');
+      h += bdRow('전세대출 금리 ' + fmtRate(r.loanRate) + '%와 비교', r.conv > r.loanRate ? '전환율이 더 높음 → 전세대출 유리 신호' : (r.conv < r.loanRate ? '대출금리가 더 높음 → 월세가 유리한 신호' : '같음'), 'sub');
+    } else {
+      h += bdRow('전월세 전환율', '계산 불가 (전세보증금이 월세보증금 이하)', 'sub');
+    }
+    h += bdRow('손익분기 월세 (전세와 총비용이 같아지는 월세)', fmtW(r.breakEvenRent), 'sub');
+    h += '<p class="bd-note">전월세 전환율은 월세 × 12 ÷ (전세보증금 − 월세보증금)으로 계산해요. 전환율이 전세대출 금리보다 높으면 전세대출이 유리한 신호예요.</p>';
+    h += '<p class="bd-note">월세세액공제·전세대출 이자 소득공제·보증료·집값 변동·중개수수료는 반영하지 않았어요. 원 미만은 버렸어요.</p>';
+    return h;
+  }
+
+  function renderJeon() {
+    var j = st.jeon;
+    var r = TE.calcJeonse({ depositJeon: j.depositJeon, loan: j.loan, loanRate: j.loanRate, depositWolse: j.depositWolse, rent: j.rent, yieldRate: j.yieldRate, years: j.years });
+    var yrs = fmtRate(r.years);
+    var tone = '', stateLabel = '입력 대기', bigLabel = '유리한 쪽 차이', bigVal = 0, note = '', foot = '';
+
+    if (!r.valid) {
+      note = '전세 보증금·월세·거주 기간을 입력하면 전세와 월세의 총비용을 비교해요.';
+      foot = '전세대출 이자 + 자기자본 기회비용 vs 월세 + 월세보증금 기회비용.';
+    } else {
+      tone = 'good';
+      var jeonW = fmtW(r.jeonTotal), wolseW = fmtW(r.wolseTotal), gapW = fmtW(r.diffAbs);
+      if (r.winner === 'equal') {
+        stateLabel = '비슷해요'; bigLabel = '유리한 쪽 차이 (' + yrs + '년)'; bigVal = 0;
+        note = yrs + '년 동안 전세 총비용 ' + jeonW + '과 월세 총비용 ' + wolseW + '이 거의 같아요.';
+      } else if (r.winner === 'jeon') {
+        stateLabel = '전세 유리'; bigLabel = '전세가 유리한 금액 (' + yrs + '년)'; bigVal = Math.round(r.diffAbs);
+        note = yrs + '년 동안 전세 총비용 ' + jeonW + '(대출이자 ' + fmtW(r.jeonLoanInt) + ' + 자기자본 기회비용 ' + fmtW(r.jeonOpp) + ')이 월세 총비용 ' + wolseW + '(월세 ' + fmtW(r.wolseRent) + ' + 보증금 기회비용 ' + fmtW(r.wolseOpp) + ')보다 ' + gapW + ' 적어요. 월 ' + fmtW(r.monthlyDiff) + ' 차이예요.';
+      } else {
+        stateLabel = '월세 유리'; bigLabel = '월세가 유리한 금액 (' + yrs + '년)'; bigVal = Math.round(r.diffAbs);
+        note = yrs + '년 동안 월세 총비용 ' + wolseW + '(월세 ' + fmtW(r.wolseRent) + ' + 보증금 기회비용 ' + fmtW(r.wolseOpp) + ')이 전세 총비용 ' + jeonW + '(대출이자 ' + fmtW(r.jeonLoanInt) + ' + 자기자본 기회비용 ' + fmtW(r.jeonOpp) + ')보다 ' + gapW + ' 적어요. 월 ' + fmtW(r.monthlyDiff) + ' 차이예요.';
+      }
+      var convTxt = (Math.round(r.conv * 100) / 100).toFixed(2) + '%';
+      foot = (r.depositJeon > r.depositWolse ? '전월세 전환율 ' + convTxt + ' vs 전세대출 금리 ' + fmtRate(r.loanRate) + '% — ' + (r.conv > r.loanRate ? '전환율이 더 높아 전세대출이 유리한 신호예요.' : (r.conv < r.loanRate ? '대출금리가 더 높아 월세가 유리한 신호예요.' : '두 비율이 같아요.')) : '전월세 전환율은 전세보증금이 월세보증금보다 커야 계산할 수 있어요.') + (r.loanClamped ? ' 전세대출 금액은 보증금을 넘을 수 없어 보증금까지만 반영했어요.' : '');
+    }
+    setState(jeon.state, jeon.stateT, tone, stateLabel);
+    jeon.bigLabel.textContent = bigLabel;
+    rollNumber(jeon.big, bigVal);
+    jeon.note.textContent = note;
+    if (jeon.foot) jeon.foot.textContent = foot;
+    jeon.jeonTotal.textContent = r.valid ? fmtW(r.jeonTotal) : '–';
+    jeon.wolseTotal.textContent = r.valid ? fmtW(r.wolseTotal) : '–';
+    jeon.conv.textContent = (r.valid && r.depositJeon > r.depositWolse) ? (Math.round(r.conv * 100) / 100).toFixed(2) + '%' : '–';
+    jeon.breakEven.textContent = r.valid ? fmtW(r.breakEvenRent) : '–';
+    jeon.bd.innerHTML = jeonBreakdown(r);
+
+    var summary;
+    if (!r.valid) summary = '[2026 전세 vs 월세] 조건을 입력하면 전세와 월세의 총비용 차이가 계산됩니다.';
+    else if (r.winner === 'equal') summary = '[2026 전세 vs 월세] ' + yrs + '년 총비용이 거의 같아요 (전세 ' + fmtW(r.jeonTotal) + ' · 월세 ' + fmtW(r.wolseTotal) + ')';
+    else summary = '[2026 전세 vs 월세] ' + (r.winner === 'jeon' ? '전세' : '월세') + '가 ' + yrs + '년 동안 ' + fmtW(r.diffAbs) + ' 유리 (월 ' + fmtW(r.monthlyDiff) + ' · 전세 ' + fmtW(r.jeonTotal) + ' vs 월세 ' + fmtW(r.wolseTotal) + ')';
+    last.jeon = {
+      summary: summary,
+      card: {
+        tabTitle: '전세 vs 월세', eyebrow: '2026년 기준 · 기회비용 포함 총비용 비교', state: stateLabel, tone: tone,
+        label: bigLabel, big: fmt(bigVal), note: note,
+        stats: [
+          { k: '전세 총비용 (' + yrs + '년)', v: r.valid ? fmtW(r.jeonTotal) : '–', span2: true },
+          { k: '월세 총비용 (' + yrs + '년)', v: r.valid ? fmtW(r.wolseTotal) : '–' },
+          { k: '전월세 전환율', v: (r.valid && r.depositJeon > r.depositWolse) ? (Math.round(r.conv * 100) / 100).toFixed(2) + '%' : '–' },
+          { k: '손익분기 월세 (두 비용이 같아지는 월세)', v: r.valid ? fmtW(r.breakEvenRent) : '–', span2: true }
+        ],
+        foot: foot || ''
+      }
+    };
+    mini.jeon = { label: bigLabel, value: bigVal, tone: tone, state: stateLabel };
+    announce('jeon-live', bigLabel + ' ' + fmtW(bigVal) + ', ' + stateLabel);
+    if (activeTab === 'jeon') updateMini();
+  }
+  function applyJeonInputs() {
+    setMoney(jeon.depositJeon, st.jeon.depositJeon);
+    setMoney(jeon.loan, st.jeon.loan);
+    jeon.loanRate.value = fmtRateInput(st.jeon.loanRate);
+    setMoney(jeon.depositWolse, st.jeon.depositWolse);
+    setMoney(jeon.rent, st.jeon.rent);
+    jeon.yieldRate.value = fmtRateInput(st.jeon.yieldRate);
+    setMoney(jeon.years, st.jeon.years);
+  }
+  function setJeonState(src) {
+    Object.keys(D.jeon).forEach(function (k) { st.jeon[k] = src[k]; save('jeon', k); });
+    applyJeonInputs(); renderJeon();
+  }
+
+  /* ---------- 예금·적금 render ---------- */
+  var SAV_TAX_NAME = { general: '일반과세 15.4%', prefer: '세금우대 9.5%', none: '비과세 0%' };
+  function savPct(v) { return (Math.round(v * 100) / 100).toFixed(2) + '%'; }
+
+  function savBreakdown(r) {
+    if (!r.valid) return '<p class="bd-note">원금(또는 월 납입액)과 기간을 입력하면 계산 과정이 여기에 표시돼요.</p>';
+    var h = '';
+    var yrs = Math.round(r.years * 100) / 100;
+    h += bdHead('① 납입 조건');
+    if (r.kind === 'saving') {
+      h += bdRow('월 납입액', fmtW(r.amount));
+      h += bdRow('납입 기간', r.unit === 'year' ? r.term + '년 (' + r.months + '개월)' : r.months + '개월');
+      h += bdRow('총 납입 원금 (' + fmtW(r.amount) + ' × ' + r.months + '개월)', fmtW(r.principal), 'total');
+    } else {
+      h += bdRow('예치 원금', fmtW(r.principal));
+      h += bdRow('예치 기간', r.unit === 'year' ? r.term + '년 (' + r.months + '개월)' : r.months + '개월');
+    }
+    h += bdRow('연 이자율', fmtRate(r.rate) + '%');
+    h += bdRow('이자 방식', r.mode === 'compound' ? (r.kind === 'saving' ? '복리 (월 복리)' : '복리 (연 복리)') : '단리');
+
+    h += bdHead('② 세전 이자');
+    if (r.kind === 'deposit') {
+      if (r.mode === 'compound') h += bdRow('원금 × ((1 + ' + fmtRate(r.rate) + '%)^' + yrs + ' − 1)', fmtW(r.interest), 'total');
+      else h += bdRow('원금 ' + fmtW(r.principal) + ' × ' + fmtRate(r.rate) + '% × ' + yrs + '년', fmtW(r.interest), 'total');
+    } else if (r.mode === 'compound') {
+      h += bdRow('월 납입액 × ((1 + i)^' + r.months + ' − 1) ÷ i − 원금 (i = ' + fmtRate(r.rate) + '% ÷ 12)', fmtW(r.interest), 'total');
+    } else {
+      h += bdRow('월 납입액 × ' + fmtRate(r.rate) + '% ÷ 12 × (' + r.months + ' × ' + (r.months + 1) + ' ÷ 2)', fmtW(r.interest), 'total');
+    }
+
+    h += bdHead('③ 이자 과세');
+    h += bdRow('과세 구분', SAV_TAX_NAME[r.taxKey]);
+    h += bdRow('이자 과세 (세전 이자 × ' + (Math.round(r.taxRate * 1000) / 10) + '%)', fmtW(r.tax), 'sub');
+    h += bdRow('세후 이자', fmtW(r.afterTax), 'total');
+
+    h += bdHead('④ 만기 수령액');
+    h += bdRow('원금 + 세후 이자', fmtW(r.total), 'total');
+    h += bdRow('세후 수익률 (원금 대비)', savPct(r.yieldPct) + ' · 연 ' + savPct(r.annualPct), 'sub');
+    h += '<p class="bd-note">일반과세 = 이자소득세 14% + 지방소득세 1.4%. 세금우대(9.5%)·비과세(0%)는 요건을 충족하는 상품에만 적용돼요. 원 미만은 버렸어요.</p>';
+    return h;
+  }
+
+  function renderSav() {
+    var s = st.sav;
+    var amount = s.kind === 'saving' ? s.monthly : s.principal;
+    var r = TE.calcSavings({ kind: s.kind, amount: amount, rate: s.rate, term: s.term, unit: s.unit, mode: s.mode, tax: s.tax });
+    var unit = r.unit;
+    sav.termUnitLabel.textContent = unit === 'month' ? '개월' : '년';
+    if (unit === 'year') sav.termHint.textContent = r.term > 0 ? r.term + '년 = ' + r.months + '개월' : '년 단위';
+    else sav.termHint.textContent = r.months > 0 ? r.months + '개월 = ' + (Math.round(r.months / 12 * 100) / 100) + '년' : '개월 단위';
+
+    var taxLabel = SAV_TAX_NAME[r.taxKey];
+    var tone = '', stateLabel = '입력 대기', bigLabel = '세후 만기 수령액', bigVal = 0, note = '', foot = '';
+    if (r.valid) {
+      tone = 'good'; stateLabel = taxLabel; bigVal = r.total;
+      var kindTxt = r.kind === 'saving' ? ('월 ' + fmtW(r.amount) + '씩 ' + r.months + '개월 납입(총 ' + fmtW(r.principal) + ')') : ('예치 원금 ' + fmtW(r.principal));
+      var modeTxt = r.mode === 'compound' ? (r.kind === 'saving' ? '월 복리' : '연 복리') : '단리';
+      note = kindTxt + ', 연 ' + fmtRate(r.rate) + '%, ' + modeTxt + '. 세전 이자 ' + fmtW(r.interest) + '에서 세금 ' + fmtW(r.tax) + '(' + taxLabel + ')을 떼고, 세후 이자 ' + fmtW(r.afterTax) + '을 더해 ' + fmtW(r.total) + '을 받아요.';
+      foot = (r.kind === 'saving' ? '월 ' + fmtW(r.amount) + ' × ' + r.months + '개월' : '원금 ' + fmtW(r.principal)) + ' × 연 ' + fmtRate(r.rate) + '% × ' + r.months + '개월 · ' + modeTxt + ' · ' + taxLabel + ' · 원 미만 절사.';
+    } else {
+      note = (s.kind === 'saving' ? '월 납입액' : '예치 원금') + '과 기간을 입력하면 세후 이자를 바로 계산해요.';
+      foot = '일반과세 15.4% · 세금우대 9.5% · 비과세 0% 중 선택할 수 있어요.';
+    }
+    setState(sav.state, sav.stateT, tone, stateLabel);
+    sav.bigLabel.textContent = bigLabel;
+    rollNumber(sav.big, bigVal);
+    sav.note.textContent = note;
+    sav.after.textContent = r.valid ? fmtW(r.afterTax) : '–';
+    sav.interest.textContent = r.valid ? fmtW(r.interest) : '–';
+    sav.tax.textContent = r.valid ? fmtW(r.tax) : '–';
+    sav.yield.textContent = r.valid ? (savPct(r.yieldPct) + ' · 연 ' + savPct(r.annualPct)) : '–';
+    sav.foot.textContent = foot;
+    sav.bd.innerHTML = savBreakdown(r);
+
+    var summary = r.valid
+      ? '[2026 예금·적금] 세후 만기 수령액 ' + fmtW(r.total) + ' (세전 이자 ' + fmtW(r.interest) + ' · 세금 ' + fmtW(r.tax) + ' · ' + taxLabel + ')'
+      : '[2026 예금·적금] 원금과 기간을 입력하면 세후 이자가 계산됩니다.';
+    last.sav = {
+      summary: summary,
+      card: {
+        tabTitle: '예금·적금 이자', eyebrow: '2026년 기준 · ' + taxLabel, state: stateLabel, tone: tone,
+        label: bigLabel, big: fmt(bigVal), note: note,
+        stats: [
+          { k: '세후 이자', v: r.valid ? fmtW(r.afterTax) : '–', span2: true },
+          { k: '세전 이자', v: r.valid ? fmtW(r.interest) : '–' },
+          { k: '이자 과세', v: r.valid ? fmtW(r.tax) : '–' },
+          { k: '세후 수익률 (원금 대비 · 연환산)', v: r.valid ? (savPct(r.yieldPct) + ' · 연 ' + savPct(r.annualPct)) : '–', span2: true }
+        ],
+        foot: foot
+      }
+    };
+    mini.sav = { label: bigLabel, value: bigVal, tone: tone, state: stateLabel };
+    announce('sav-live', bigLabel + ' ' + fmtW(bigVal) + ', 세후 이자 ' + (r.valid ? fmtW(r.afterTax) : '0원'));
+    if (activeTab === 'sav') updateMini();
+  }
+
+  function applySavMode() {
+    var kind = st.sav.kind === 'saving' ? 'saving' : 'deposit';
+    sav.kindBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-savkind') === kind ? 'true' : 'false'); });
+    sav.principalField.hidden = kind !== 'deposit';
+    sav.monthlyField.hidden = kind !== 'saving';
+    var mode = st.sav.mode === 'compound' ? 'compound' : 'simple';
+    sav.modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-savmode') === mode ? 'true' : 'false'); });
+    var taxKey = (st.sav.tax === 'prefer' || st.sav.tax === 'none') ? st.sav.tax : 'general';
+    sav.taxBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-savtax') === taxKey ? 'true' : 'false'); });
+    var unit = st.sav.unit === 'month' ? 'month' : 'year';
+    sav.unitBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-savunit') === unit ? 'true' : 'false'); });
+    sav.termUnitLabel.textContent = unit === 'month' ? '개월' : '년';
+  }
+  function applySavInputs() {
+    setMoney(sav.principal, st.sav.principal);
+    setMoney(sav.monthly, st.sav.monthly);
+    sav.rate.value = fmtRateInput(st.sav.rate);
+    sav.term.value = String(st.sav.term);
+    applySavMode();
+  }
+  function setSavState(src) {
+    Object.keys(D.sav).forEach(function (k) { st.sav[k] = src[k]; save('sav', k); });
+    applySavInputs(); renderSav();
+  }
+  function setSavTermUnit(unit) {
+    unit = unit === 'month' ? 'month' : 'year';
+    var prev = st.sav.unit === 'month' ? 'month' : 'year';
+    if (prev !== unit) {
+      var t = Number(st.sav.term) || 0;
+      if (unit === 'month') st.sav.term = Math.min(1200, t * 12);
+      else st.sav.term = t > 0 ? Math.min(100, Math.max(1, Math.round(t / 12))) : 0;
+      st.sav.unit = unit;
+      save('sav', 'term'); save('sav', 'unit');
+    }
+    sav.term.value = String(st.sav.term);
+    applySavMode();
+    renderSav();
+  }
+
+  /* ---------- 주휴수당·알바 render ---------- */
+  var ALB_MODE_NAME = { ins: '4대보험', biz: '3.3% 사업소득', none: '공제 없음' };
+
+  function albBreakdown(r) {
+    if (!r.valid) return '<p class="bd-note">시급과 주간 근무시간을 입력하면 계산 과정이 여기에 표시돼요.</p>';
+    var h = '';
+    h += bdHead('① 주휴수당 요건');
+    h += bdRow('시급', fmtW(r.hourly));
+    h += bdRow('1주 근무시간', fmtRate(r.weekly) + '시간');
+    h += bdRow('주 15시간 이상 여부', r.eligible ? '예 (대상)' : '아니요 (15시간 미만 · 미발생)');
+    h += bdRow('주휴시간 = min(주간 근무, 40) ÷ 40 × 8', fmtRate(r.weeklyAllowanceHours) + '시간', 'total');
+    h += bdRow('주휴수당 (주) = 시급 × 주휴시간', fmtW(r.weeklyAllowance), 'sub');
+
+    h += bdHead('② 월 급여 (월 평균 4.345주)');
+    h += bdRow('월 소정근로시간 = 주간 근무시간 × 4.345주', (Math.round(r.monthlyHours * 10) / 10) + '시간');
+    h += bdRow('월 급여 (기본) = 시급 × 월 소정근로시간', fmtW(r.monthlyBase), 'sub');
+    h += bdRow('월 주휴수당 = 주휴수당(주) × 4.345주', fmtW(r.monthlyAllowance), 'sub');
+    h += bdRow('월 급여 합계 (세전)', fmtW(r.monthlyGross), 'total');
+
+    h += bdHead('③ 공제 (' + ALB_MODE_NAME[r.payMode] + ')');
+    if (r.payMode === 'ins' && r.payout) {
+      var p = r.payout;
+      h += bdRow('국민연금 4.75%', fmtW(p.pension), 'sub');
+      h += bdRow('건강보험 3.595%', fmtW(p.health), 'sub');
+      h += bdRow('장기요양 13.14% (건강보험료 기준)', fmtW(p.ltc), 'sub');
+      h += bdRow('고용보험 0.9%', fmtW(p.emp), 'sub');
+      h += bdRow('소득세 + 지방소득세', fmtW(p.taxTotal), 'sub');
+      h += bdRow('공제 합계', fmtW(r.deduction), 'total');
+    } else if (r.payMode === 'biz') {
+      h += bdRow('3.3% 사업소득 (소득세 3% + 지방소득세 0.3%)', fmtW(r.deduction), 'total');
+    } else {
+      h += bdRow('공제 없음', '0원', 'total');
+    }
+
+    h += bdHead('④ 월 예상 실수령액');
+    h += bdRow('월 급여 합계 − 공제', fmtW(r.net), 'total');
+    h += '<p class="bd-note">한 달을 평균 4.345주(365 ÷ 12 ÷ 7)로 환산했어요. 주휴수당은 1주 소정근로시간 15시간 이상·소정근로일 개근·다음 주 근로 예정 시 발생해요(근로기준법 제55조, 시행령 제30조).</p>';
+    if (r.payMode === 'ins' && !r.eligible) h += '<p class="bd-note">주 15시간 미만(초단시간)은 주휴수당이 없고 4대보험도 원칙적으로 적용되지 않아요. 공제 방식을 ‘공제 없음’으로 바꿔 확인해 보세요.</p>';
+    if (r.belowMinWage) h += '<p class="bd-note">입력한 시급(' + fmtW(r.hourly) + ')이 2026년 최저임금 ' + fmtW(TE.ALB.MIN_WAGE) + '보다 낮아요.</p>';
+    h += '<p class="bd-note">원 미만은 버렸어요. 실제 급여·세금은 근로계약서·급여명세서를 확인하세요.</p>';
+    return h;
+  }
+
+  function renderAlb() {
+    var a = st.alb;
+    var r = TE.calcAlba({ hourly: a.hourly, weeklyHours: a.weeklyHours, mode: a.mode });
+    var tone = '', stateLabel = '입력 대기', bigLabel = '월 예상 실수령액', bigVal = 0, note = '', foot = '';
+    if (!r.valid) {
+      note = '시급과 주간 근무시간을 입력하면 주휴수당과 월 예상 실수령액을 계산해요.';
+      foot = '주 15시간 이상이면 주휴수당이 발생해요. 2026년 최저임금은 시간급 10,320원이에요.';
+    } else {
+      bigVal = r.net;
+      if (r.eligible) { tone = 'good'; stateLabel = '주휴수당 발생'; }
+      else { tone = 'warn'; stateLabel = '주휴수당 미발생 (15시간 미만)'; }
+      var modeName = ALB_MODE_NAME[r.payMode];
+      var mh = (Math.round(r.monthlyHours * 10) / 10);
+      var allowPart = r.eligible
+        ? ('주 ' + fmtRate(r.weekly) + '시간이라 주휴수당이 발생해요(주휴 ' + fmtRate(r.weeklyAllowanceHours) + '시간 · 주 ' + fmtW(r.weeklyAllowance) + ' · 월 ' + fmtW(r.monthlyAllowance) + ').')
+        : ('주 ' + fmtRate(r.weekly) + '시간은 15시간 미만이라 주휴수당이 발생하지 않아요.');
+      note = allowPart + ' 시급 ' + fmtW(r.hourly) + ' × 월 소정근로 ' + mh + '시간 = ' + fmtW(r.monthlyBase) + (r.eligible ? ' + 주휴수당 ' + fmtW(r.monthlyAllowance) : '') + ' → 월 ' + fmtW(r.monthlyGross) + '(세전). ' + modeName + ' 공제 ' + fmtW(r.deduction) + '을 빼면 ' + fmtW(r.net) + '이에요.';
+      foot = '주휴 ' + fmtRate(r.weeklyAllowanceHours) + '시간 · 월 소정근로 ' + mh + '시간 · ' + modeName + (r.belowMinWage ? ' · 2026년 최저임금(10,320원)보다 낮은 시급' : '') + ' · 원 미만 절사.';
+    }
+    setState(alb.state, alb.stateT, tone, stateLabel);
+    alb.bigLabel.textContent = bigLabel;
+    rollNumber(alb.big, bigVal);
+    alb.note.textContent = note;
+    alb.gross.textContent = r.valid ? fmtW(r.monthlyGross) : '–';
+    alb.allowanceMonth.textContent = r.valid ? fmtW(r.monthlyAllowance) : '–';
+    alb.deduction.textContent = r.valid ? fmtW(r.deduction) : '–';
+    alb.allowanceWeek.textContent = r.valid ? fmtW(r.weeklyAllowance) : '–';
+    alb.foot.textContent = foot;
+    alb.bd.innerHTML = albBreakdown(r);
+
+    var summary;
+    if (!r.valid) summary = '[2026 주휴수당·알바] 시급과 주간 근무시간을 입력하면 월 예상 실수령액이 계산됩니다.';
+    else summary = '[2026 주휴수당·알바] 월 예상 실수령액 ' + fmtW(r.net) + ' (' + (r.eligible ? '주휴수당 월 ' + fmtW(r.monthlyAllowance) + ' 포함' : '주휴수당 미발생') + ' · 세전 ' + fmtW(r.monthlyGross) + ' · 공제 ' + fmtW(r.deduction) + ')';
+    last.alb = {
+      summary: summary,
+      card: {
+        tabTitle: '주휴수당·알바', eyebrow: '2026 최저임금 10,320원 기준 · 주 15시간 요건', state: stateLabel, tone: tone,
+        label: bigLabel, big: fmt(bigVal), note: note,
+        stats: [
+          { k: '월 급여 합계 (세전 · 주휴수당 포함)', v: r.valid ? fmtW(r.monthlyGross) : '–', span2: true },
+          { k: '주휴수당 (월)', v: r.valid ? fmtW(r.monthlyAllowance) : '–' },
+          { k: '공제 합계', v: r.valid ? fmtW(r.deduction) : '–' },
+          { k: '주휴수당 (주)', v: r.valid ? fmtW(r.weeklyAllowance) : '–', span2: true }
+        ],
+        foot: foot
+      }
+    };
+    mini.alb = { label: bigLabel, value: bigVal, tone: tone, state: stateLabel };
+    announce('alb-live', bigLabel + ' ' + fmtW(bigVal) + ', ' + stateLabel);
+    if (activeTab === 'alb') updateMini();
+  }
+  function applyAlbMode() {
+    var mode = st.alb.mode === 'biz' ? 'biz' : (st.alb.mode === 'none' ? 'none' : 'ins');
+    alb.modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-albmode') === mode ? 'true' : 'false'); });
+  }
+  function applyAlbInputs() {
+    setMoney(alb.hourly, st.alb.hourly);
+    setMoney(alb.hours, st.alb.weeklyHours);
+    applyAlbMode();
+  }
+  function setAlbState(src) {
+    Object.keys(D.alb).forEach(function (k) { st.alb[k] = src[k]; save('alb', k); });
+    applyAlbInputs(); renderAlb();
+  }
+
   /* ---------- 결과 요약 복사 · 결과 카드 PNG ---------- */
   // 이 화면(미니앱 WebView)에서는 브라우저 클립보드 API를 쓸 수 없어,
   // 기기 복사 명령(execCommand)을 먼저 시도하고 안 되면 선택 가능한 텍스트 시트를 띄운다.
@@ -4541,7 +5921,19 @@ table.t .num{text-align:right;white-space:nowrap}
     'pay-month': { tab: 'pay', key: 'month', render: renderPay },
     'pay-meal': { tab: 'pay', key: 'meal', render: renderPay },
     'loan-principal': { tab: 'loan', key: 'principal', render: renderLoan },
-    'loan-rate': { tab: 'loan', key: 'rate', render: renderLoan, kind: 'rate' }
+    'loan-rate': { tab: 'loan', key: 'rate', render: renderLoan, kind: 'rate' },
+    'jeon-deposit': { tab: 'jeon', key: 'depositJeon', render: renderJeon },
+    'jeon-loan': { tab: 'jeon', key: 'loan', render: renderJeon },
+    'jeon-loan-rate': { tab: 'jeon', key: 'loanRate', render: renderJeon, kind: 'rate' },
+    'jeon-wdeposit': { tab: 'jeon', key: 'depositWolse', render: renderJeon },
+    'jeon-rent': { tab: 'jeon', key: 'rent', render: renderJeon },
+    'jeon-yield': { tab: 'jeon', key: 'yieldRate', render: renderJeon, kind: 'rate' },
+    'jeon-years': { tab: 'jeon', key: 'years', render: renderJeon },
+    'sav-principal': { tab: 'sav', key: 'principal', render: renderSav },
+    'sav-monthly': { tab: 'sav', key: 'monthly', render: renderSav },
+    'sav-rate': { tab: 'sav', key: 'rate', render: renderSav, kind: 'rate' },
+    'alb-hourly': { tab: 'alb', key: 'hourly', render: renderAlb },
+    'alb-hours': { tab: 'alb', key: 'weeklyHours', render: renderAlb }
   };
   $$('.chip').forEach(function (chip) {
     chip.addEventListener('click', function (ev) {
@@ -4570,7 +5962,7 @@ table.t .num{text-align:right;white-space:nowrap}
     });
   });
 
-  ['ye', 'se', 'un', 'pay', 'loan'].forEach(function (tab) {
+  ['ye', 'se', 'un', 'pay', 'loan', 'jeon', 'sav', 'alb'].forEach(function (tab) {
     var cbtn = $('#' + tab + '-copy'), clabel = $('#' + tab + '-copy-t');
     var sbtn = $('#' + tab + '-save'), slabel = $('#' + tab + '-save-t');
     if (cbtn && clabel) cbtn.addEventListener('click', function () {
@@ -4717,6 +6109,57 @@ table.t .num{text-align:right;white-space:nowrap}
   });
   loan.reset.addEventListener('click', function () { setLoanState(D.loan); });
 
+  // 전세 vs 월세
+  attachMoney(jeon.depositJeon, function (v) { st.jeon.depositJeon = v; save('jeon', 'depositJeon'); renderJeon(); });
+  attachMoney(jeon.loan, function (v) { st.jeon.loan = v; save('jeon', 'loan'); renderJeon(); });
+  attachRate(jeon.loanRate, function (v) { st.jeon.loanRate = v; save('jeon', 'loanRate'); renderJeon(); });
+  attachMoney(jeon.depositWolse, function (v) { st.jeon.depositWolse = v; save('jeon', 'depositWolse'); renderJeon(); });
+  attachMoney(jeon.rent, function (v) { st.jeon.rent = v; save('jeon', 'rent'); renderJeon(); });
+  attachRate(jeon.yieldRate, function (v) { st.jeon.yieldRate = v; save('jeon', 'yieldRate'); renderJeon(); });
+  attachMoney(jeon.years, function (v) { st.jeon.years = v; save('jeon', 'years'); renderJeon(); });
+  jeon.reset.addEventListener('click', function () { setJeonState(D.jeon); });
+
+  // 예금·적금
+  sav.kindBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.sav.kind = b.getAttribute('data-savkind') === 'saving' ? 'saving' : 'deposit';
+      save('sav', 'kind'); applySavMode(); renderSav();
+    });
+  });
+  sav.modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.sav.mode = b.getAttribute('data-savmode') === 'compound' ? 'compound' : 'simple';
+      save('sav', 'mode'); applySavMode(); renderSav();
+    });
+  });
+  sav.taxBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-savtax');
+      st.sav.tax = (t === 'prefer' || t === 'none') ? t : 'general';
+      save('sav', 'tax'); applySavMode(); renderSav();
+    });
+  });
+  sav.unitBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setSavTermUnit(b.getAttribute('data-savunit')); });
+  });
+  attachMoney(sav.principal, function (v) { st.sav.principal = v; save('sav', 'principal'); renderSav(); });
+  attachMoney(sav.monthly, function (v) { st.sav.monthly = v; save('sav', 'monthly'); renderSav(); });
+  attachRate(sav.rate, function (v) { st.sav.rate = v; save('sav', 'rate'); renderSav(); });
+  attachInt(sav.term, function (v) { st.sav.term = v; save('sav', 'term'); renderSav(); });
+  sav.reset.addEventListener('click', function () { setSavState(D.sav); });
+
+  // 주휴수당·알바
+  attachMoney(alb.hourly, function (v) { st.alb.hourly = v; save('alb', 'hourly'); renderAlb(); });
+  attachMoney(alb.hours, function (v) { st.alb.weeklyHours = v; save('alb', 'weeklyHours'); renderAlb(); });
+  alb.modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-albmode');
+      st.alb.mode = (m === 'biz' || m === 'none') ? m : 'ins';
+      save('alb', 'mode'); applyAlbMode(); renderAlb();
+    });
+  });
+  alb.reset.addEventListener('click', function () { setAlbState(D.alb); });
+
   // 원천징수영수증 PDF 자동 채우기 (기기 내 100% 로컬 처리)
   (function bindPdf() {
     var btn = $('#ye-pdf-btn'), fileEl = $('#ye-pdf-file'), statusEl = $('#ye-pdf-status');
@@ -4790,8 +6233,71 @@ table.t .num{text-align:right;white-space:nowrap}
   var tabs = $$('.tab');
   var panels = $$('.panel');
   var activeTab = 'ye';
+  var TAB_NAMES = ['ye', 'se', 'un', 'pay', 'loan', 'jeon', 'sav', 'alb'];
+
+  /* ---------- 계산기 빠른 찾기: 검색 · 카테고리 필터 ---------- */
+  var finder = {
+    input: $('#calc-search'), clear: $('#calc-search-clear'), empty: $('#finder-empty'),
+    cats: $$('.cat-btn'), cat: 'all'
+  };
+  function applyFinder() {
+    var q = (finder.input && finder.input.value) ? String(finder.input.value).trim().toLowerCase() : '';
+    var words = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    tabs.forEach(function (t) {
+      var cat = t.getAttribute('data-cat') || '';
+      var hay = ((t.getAttribute('data-keys') || '') + ' ' + (t.textContent || '')).toLowerCase();
+      var ok = (finder.cat === 'all' || cat === finder.cat);
+      if (ok) {
+        for (var i = 0; i < words.length; i++) {
+          if (hay.indexOf(words[i]) < 0) { ok = false; break; }
+        }
+      }
+      t.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (finder.empty) finder.empty.hidden = shown > 0;
+    if (finder.clear) finder.clear.hidden = !q;
+    return shown;
+  }
+  function setFinderCat(cat) {
+    finder.cat = cat || 'all';
+    finder.cats.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === finder.cat ? 'true' : 'false');
+    });
+    applyFinder();
+  }
+  function firstVisibleTab() {
+    var found = null;
+    tabs.forEach(function (t) { if (!found && !t.hidden) found = t; });
+    return found;
+  }
+  if (finder.input) {
+    finder.input.addEventListener('input', applyFinder);
+    finder.input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        if (e.preventDefault) e.preventDefault();
+        var first = firstVisibleTab();
+        if (first) selectTab(first.getAttribute('data-tab'));
+      } else if (e.key === 'Escape' || e.key === 'Esc') {
+        finder.input.value = '';
+        applyFinder();
+      }
+    });
+  }
+  if (finder.clear) finder.clear.addEventListener('click', function () {
+    if (finder.input) {
+      finder.input.value = '';
+      applyFinder();
+      try { finder.input.focus(); } catch (e) {}
+    }
+  });
+  finder.cats.forEach(function (b) {
+    b.addEventListener('click', function () { setFinderCat(b.getAttribute('data-cat')); });
+  });
+
   function selectTab(name) {
-    if (['ye', 'se', 'un', 'pay', 'loan'].indexOf(name) < 0) name = 'ye';
+    if (TAB_NAMES.indexOf(name) < 0) name = 'ye';
     activeTab = name;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-tab') === name;
@@ -4800,7 +6306,7 @@ table.t .num{text-align:right;white-space:nowrap}
     });
     panels.forEach(function (p) { p.hidden = (p.id !== 'panel-' + name); });
     store.sset('tch.tab', name);
-    if (name === 'ye') renderYe(); else if (name === 'se') renderSe(); else if (name === 'un') renderUn(); else if (name === 'pay') renderPay(); else renderLoan();
+    if (name === 'ye') renderYe(); else if (name === 'se') renderSe(); else if (name === 'un') renderUn(); else if (name === 'pay') renderPay(); else if (name === 'loan') renderLoan(); else if (name === 'jeon') renderJeon(); else if (name === 'sav') renderSav(); else renderAlb();
     var sel = document.getElementById('tab-' + name);
     if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {} }
     requestAnimationFrame(updateMini);
@@ -4839,18 +6345,21 @@ table.t .num{text-align:right;white-space:nowrap}
   })();
 
   applyYeInputs(); applySeInputs(); applyUnInputs(); applyPayInputs(); applyLoanInputs();
+  applyJeonInputs(); applySavInputs(); applyAlbInputs(); applyFinder();
 
   (function pickStart() {
     var h = (location.hash || '').replace('#', '');
-    var map = { yearend: 'ye', ye: 'ye', severance: 'se', se: 'se', unemployment: 'un', un: 'un', pay: 'pay', salary: 'pay', nettpay: 'pay', loan: 'loan', interest: 'loan' };
+    var map = { yearend: 'ye', ye: 'ye', severance: 'se', se: 'se', unemployment: 'un', un: 'un', pay: 'pay', salary: 'pay', nettpay: 'pay', loan: 'loan', interest: 'loan',
+      jeon: 'jeon', jeonse: 'jeon', wolse: 'jeon', sav: 'sav', savings: 'sav', deposit: 'sav', saving: 'sav', alb: 'alb', alba: 'alb', parttime: 'alb', weekly: 'alb' };
     var start = map[h] || store.sget('tch.tab') || 'ye';
-    if (['ye', 'se', 'un', 'pay', 'loan'].indexOf(start) < 0) start = 'ye';
+    if (TAB_NAMES.indexOf(start) < 0) start = 'ye';
     selectTab(start);
   })();
 
   window.addEventListener('hashchange', function () {
     var h = (location.hash || '').replace('#', '');
-    var hm = { yearend: 'ye', ye: 'ye', severance: 'se', se: 'se', unemployment: 'un', un: 'un', pay: 'pay', salary: 'pay', nettpay: 'pay', loan: 'loan', interest: 'loan' };
+    var hm = { yearend: 'ye', ye: 'ye', severance: 'se', se: 'se', unemployment: 'un', un: 'un', pay: 'pay', salary: 'pay', nettpay: 'pay', loan: 'loan', interest: 'loan',
+      jeon: 'jeon', jeonse: 'jeon', wolse: 'jeon', sav: 'sav', savings: 'sav', deposit: 'sav', saving: 'sav', alb: 'alb', alba: 'alb', parttime: 'alb', weekly: 'alb' };
     if (hm[h]) selectTab(hm[h]);
   });
 
