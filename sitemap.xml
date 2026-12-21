@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  머니1초 · 세금·환급 1초 계산기 sitemap
+  현재 기본 주소: https://seonwoo8609-hub.github.io/k-taxcalc/
+  커스텀 도메인(money1sec.com) 연결 후: 모든 loc의
+  https://seonwoo8609-hub.github.io/k-taxcalc/ 를 https://money1sec.com/ 으로 바꿔 주세요.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide-yearend.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide-severance.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide-unemployment.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide-salary.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/guide-loan.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/about.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://seonwoo8609-hub.github.io/k-taxcalc/terms.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
