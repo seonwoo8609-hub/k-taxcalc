@@ -113,7 +113,7 @@ a{color:inherit}
 /* ---------- layout ---------- */
 .layout{
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"result" "inputs" "detail";gap:12px;align-items:start;
+  grid-template-areas:"inputs" "result" "detail";gap:12px;align-items:start;
 }
 .col-result{grid-area:result;min-width:0}
 .col-inputs{grid-area:inputs;min-width:0}
@@ -137,7 +137,7 @@ a{color:inherit}
 .card{background:var(--card);border-radius:20px;padding:20px}
 
 /* ---------- result card ---------- */
-.result{padding:18px 20px 20px}
+.result{padding:18px 20px 20px;scroll-margin-top:12px}
 .result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:28px}
 .eyebrow{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.4}
 .state{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:var(--fill);font-size:12.5px;font-weight:700;white-space:nowrap;flex:none;color:var(--text);line-height:1}
@@ -250,6 +250,14 @@ a{color:inherit}
 .btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 12px;border-radius:12px;background:var(--fill);color:var(--text);font-size:13.5px;font-weight:700;letter-spacing:-.01em;transition:transform .12s ease-out}
 .btn:active{transform:scale(.97)}
 .btn .glyph{width:16px;height:16px;color:var(--quiet)}
+
+/* ---------- mobile: inputs -> result jump ---------- */
+.see-result{display:none}
+@media (max-width:979px){
+  .see-result{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;margin-top:10px;border-radius:14px;background:var(--key);color:var(--on-key);font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;transition:transform .12s ease-out}
+  .see-result:active{transform:scale(.985)}
+  .see-result .arr{font-size:17px;font-weight:700;line-height:1;transform:translateY(-1px)}
+}
 
 /* ---------- accordion cards ---------- */
 .acc{padding:0;overflow:hidden}
@@ -803,29 +811,6 @@ table.t .num{text-align:right;white-space:nowrap}
   <section class="panel" id="panel-ye" role="tabpanel" aria-labelledby="tab-ye">
     <div class="layout">
 
-      <div class="col-result">
-        <section class="card result" id="ye-result">
-          <div class="result-top">
-            <span class="eyebrow">2026년 귀속 기준 · 지방소득세 포함</span>
-            <span class="state" id="ye-state" data-tone="good"><i class="dot"></i><span id="ye-state-t">환급</span></span>
-          </div>
-          <p class="big-label" id="ye-biglabel">예상 환급액</p>
-          <p class="big" aria-live="off"><span class="num" id="ye-big">1,601,376</span><span class="unit">원</span></p>
-          <p class="result-note" id="ye-note">기납부세액에서 결정세액을 뺀 차액이에요. 국세 1,455,797원 + 지방소득세 145,579원.</p>
-          <div class="stats">
-            <div class="stat span2"><span class="k">예상 결정세액 (소득세)</span><span class="v v-lg" id="ye-det">344,203원</span></div>
-            <div class="stat"><span class="k">결정세액 0원 여부</span><span class="v" id="ye-zero">아니오</span></div>
-            <div class="stat"><span class="k">기납부세액 (소득세)</span><span class="v" id="ye-paid">1,800,000원</span></div>
-          </div>
-          <p class="result-foot">결정세액·기납부세액은 소득세 기준 · 환급액·추가납부액은 지방소득세 10% 포함.</p>
-          <div class="result-actions">
-            <button class="rbtn" id="ye-copy" type="button"><span id="ye-copy-t">결과 요약 복사</span></button>
-            <button class="rbtn" id="ye-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="ye-save-t">결과 이미지 저장</span></button>
-          </div>
-        </section>
-        <span class="sr" id="ye-live" role="status" aria-live="polite"></span>
-      </div>
-
       <div class="col-inputs">
         <section class="card inputs" id="ye-inputs">
           <h2 class="card-title">내 숫자 넣기</h2>
@@ -926,7 +911,31 @@ table.t .num{text-align:right;white-space:nowrap}
             <button class="btn" id="ye-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
             <button class="btn" id="ye-zero-demo" type="button">결정세액 0원 예시 보기</button>
           </div>
+          <a class="see-result" href="#ye-result" data-see-result="ye">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
         </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="ye-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 귀속 기준 · 지방소득세 포함</span>
+            <span class="state" id="ye-state" data-tone="good"><i class="dot"></i><span id="ye-state-t">환급</span></span>
+          </div>
+          <p class="big-label" id="ye-biglabel">예상 환급액</p>
+          <p class="big" aria-live="off"><span class="num" id="ye-big">1,601,376</span><span class="unit">원</span></p>
+          <p class="result-note" id="ye-note">기납부세액에서 결정세액을 뺀 차액이에요. 국세 1,455,797원 + 지방소득세 145,579원.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">예상 결정세액 (소득세)</span><span class="v v-lg" id="ye-det">344,203원</span></div>
+            <div class="stat"><span class="k">결정세액 0원 여부</span><span class="v" id="ye-zero">아니오</span></div>
+            <div class="stat"><span class="k">기납부세액 (소득세)</span><span class="v" id="ye-paid">1,800,000원</span></div>
+          </div>
+          <p class="result-foot">결정세액·기납부세액은 소득세 기준 · 환급액·추가납부액은 지방소득세 10% 포함.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="ye-copy" type="button"><span id="ye-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="ye-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="ye-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="ye-live" role="status" aria-live="polite"></span>
       </div>
 
       <div class="col-detail">
@@ -1077,30 +1086,6 @@ table.t .num{text-align:right;white-space:nowrap}
   <section class="panel" id="panel-se" role="tabpanel" aria-labelledby="tab-se" hidden>
     <div class="layout">
 
-      <div class="col-result">
-        <section class="card result" id="se-result">
-          <div class="result-top">
-            <span class="eyebrow">2026년 기준 · 근로자퇴직급여 보장법</span>
-            <span class="state" id="se-state" data-tone="good"><i class="dot"></i><span id="se-state-t">지급 대상</span></span>
-          </div>
-          <p class="big-label" id="se-biglabel">예상 실수령액 (세후)</p>
-          <p class="big"><span class="num" id="se-big">9,717,427</span><span class="unit">원</span></p>
-          <p class="result-note" id="se-note">세전 퇴직금 9,800,150원에서 퇴직소득세 국세 75,203원 + 지방소득세 7,520원을 뺀 금액이에요.</p>
-          <div class="stats">
-            <div class="stat span2"><span class="k">예상 세전 퇴직금</span><span class="v v-lg" id="se-severance">9,800,150원</span></div>
-            <div class="stat"><span class="k">예상 퇴직소득세 (지방세 포함)</span><span class="v" id="se-tax">82,723원</span></div>
-            <div class="stat"><span class="k">세법상 근속연수</span><span class="v" id="se-years">4년</span></div>
-            <div class="stat span2"><span class="k">1일 평균임금</span><span class="v" id="se-avg">108,791원</span></div>
-          </div>
-          <p class="result-foot" id="se-foot">재직기간 3년 0개월 0일 · 총 1,096일 · 직전 3개월 91일 기준.</p>
-          <div class="result-actions">
-            <button class="rbtn" id="se-copy" type="button"><span id="se-copy-t">결과 요약 복사</span></button>
-            <button class="rbtn" id="se-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="se-save-t">결과 이미지 저장</span></button>
-          </div>
-        </section>
-        <span class="sr" id="se-live" role="status" aria-live="polite"></span>
-      </div>
-
       <div class="col-inputs">
         <section class="card inputs" id="se-inputs">
           <h2 class="card-title">내 숫자 넣기</h2>
@@ -1196,7 +1181,32 @@ table.t .num{text-align:right;white-space:nowrap}
           <div class="actions">
             <button class="btn" id="se-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
           </div>
+          <a class="see-result" href="#se-result" data-see-result="se">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
         </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="se-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 기준 · 근로자퇴직급여 보장법</span>
+            <span class="state" id="se-state" data-tone="good"><i class="dot"></i><span id="se-state-t">지급 대상</span></span>
+          </div>
+          <p class="big-label" id="se-biglabel">예상 실수령액 (세후)</p>
+          <p class="big"><span class="num" id="se-big">9,717,427</span><span class="unit">원</span></p>
+          <p class="result-note" id="se-note">세전 퇴직금 9,800,150원에서 퇴직소득세 국세 75,203원 + 지방소득세 7,520원을 뺀 금액이에요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">예상 세전 퇴직금</span><span class="v v-lg" id="se-severance">9,800,150원</span></div>
+            <div class="stat"><span class="k">예상 퇴직소득세 (지방세 포함)</span><span class="v" id="se-tax">82,723원</span></div>
+            <div class="stat"><span class="k">세법상 근속연수</span><span class="v" id="se-years">4년</span></div>
+            <div class="stat span2"><span class="k">1일 평균임금</span><span class="v" id="se-avg">108,791원</span></div>
+          </div>
+          <p class="result-foot" id="se-foot">재직기간 3년 0개월 0일 · 총 1,096일 · 직전 3개월 91일 기준.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="se-copy" type="button"><span id="se-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="se-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="se-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="se-live" role="status" aria-live="polite"></span>
       </div>
 
       <div class="col-detail">
@@ -1297,29 +1307,6 @@ table.t .num{text-align:right;white-space:nowrap}
   <section class="panel" id="panel-un" role="tabpanel" aria-labelledby="tab-un" hidden>
     <div class="layout">
 
-      <div class="col-result">
-        <section class="card result" id="un-result">
-          <div class="result-top">
-            <span class="eyebrow">2026년 이직자 기준 · 1일 8시간 근무</span>
-            <span class="state" id="un-state" data-tone=""><i class="dot"></i><span id="un-state-t">상한액 적용</span></span>
-          </div>
-          <p class="big-label" id="un-biglabel">총 예상 수령액</p>
-          <p class="big"><span class="num" id="un-big">10,215,000</span><span class="unit">원</span></p>
-          <p class="result-note" id="un-note">이직 전 평균임금의 60%(71,013원)가 상한액 68,100원을 넘어 상한액으로 계산했어요. 소정급여일수 150일(만 50세 미만·가입기간 1년 이상 3년 미만).</p>
-          <div class="stats">
-            <div class="stat"><span class="k">1일 구직급여액</span><span class="v" id="un-amount">68,100원</span></div>
-            <div class="stat"><span class="k">예상 지급일수</span><span class="v" id="un-days">150일</span></div>
-            <div class="stat span2"><span class="k" id="un-base-k">1일 기초일액 (상한 적용 후)</span><span class="v" id="un-base">113,500원</span></div>
-          </div>
-          <p class="result-foot">하한액은 최저임금 10,320원 × 8시간 × 80% = 66,048원 · 상한액은 기초일액 상한 113,500원 × 60% = 68,100원 기준이에요.</p>
-          <div class="result-actions">
-            <button class="rbtn" id="un-copy" type="button"><span id="un-copy-t">결과 요약 복사</span></button>
-            <button class="rbtn" id="un-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="un-save-t">결과 이미지 저장</span></button>
-          </div>
-        </section>
-        <span class="sr" id="un-live" role="status" aria-live="polite"></span>
-      </div>
-
       <div class="col-inputs">
         <section class="card inputs" id="un-inputs">
           <h2 class="card-title">내 숫자 넣기</h2>
@@ -1392,7 +1379,31 @@ table.t .num{text-align:right;white-space:nowrap}
           <div class="actions">
             <button class="btn" id="un-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
           </div>
+          <a class="see-result" href="#un-result" data-see-result="un">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
         </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="un-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 이직자 기준 · 1일 8시간 근무</span>
+            <span class="state" id="un-state" data-tone=""><i class="dot"></i><span id="un-state-t">상한액 적용</span></span>
+          </div>
+          <p class="big-label" id="un-biglabel">총 예상 수령액</p>
+          <p class="big"><span class="num" id="un-big">10,215,000</span><span class="unit">원</span></p>
+          <p class="result-note" id="un-note">이직 전 평균임금의 60%(71,013원)가 상한액 68,100원을 넘어 상한액으로 계산했어요. 소정급여일수 150일(만 50세 미만·가입기간 1년 이상 3년 미만).</p>
+          <div class="stats">
+            <div class="stat"><span class="k">1일 구직급여액</span><span class="v" id="un-amount">68,100원</span></div>
+            <div class="stat"><span class="k">예상 지급일수</span><span class="v" id="un-days">150일</span></div>
+            <div class="stat span2"><span class="k" id="un-base-k">1일 기초일액 (상한 적용 후)</span><span class="v" id="un-base">113,500원</span></div>
+          </div>
+          <p class="result-foot">하한액은 최저임금 10,320원 × 8시간 × 80% = 66,048원 · 상한액은 기초일액 상한 113,500원 × 60% = 68,100원 기준이에요.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="un-copy" type="button"><span id="un-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="un-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="un-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="un-live" role="status" aria-live="polite"></span>
       </div>
 
       <div class="col-detail">
@@ -1478,30 +1489,6 @@ table.t .num{text-align:right;white-space:nowrap}
   <section class="panel" id="panel-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
     <div class="layout">
 
-      <div class="col-result">
-        <section class="card result" id="pay-result">
-          <div class="result-top">
-            <span class="eyebrow">2026년 요율 기준 · 비과세 식대 반영</span>
-            <span class="state" id="pay-state" data-tone="good"><i class="dot"></i><span id="pay-state-t">계산 완료</span></span>
-          </div>
-          <p class="big-label" id="pay-biglabel">월 예상 실수령액</p>
-          <p class="big" aria-live="off"><span class="num" id="pay-big">3,245,095</span><span class="unit">원</span></p>
-          <p class="result-note" id="pay-note">세전 월급 3,750,000원에서 4대보험 344,965원과 소득세·지방소득세 159,940원을 뺀 금액이에요.</p>
-          <div class="stats">
-            <div class="stat span2"><span class="k">월 공제 합계 (4대보험 + 세금)</span><span class="v v-lg" id="pay-ded">504,905원</span></div>
-            <div class="stat"><span class="k">4대보험 합계</span><span class="v" id="pay-ins">344,965원</span></div>
-            <div class="stat"><span class="k">소득세 + 지방소득세</span><span class="v" id="pay-tax">159,940원</span></div>
-            <div class="stat span2"><span class="k">연간 실수령액 (세후)</span><span class="v" id="pay-annual-net">38,941,140원</span></div>
-          </div>
-          <p class="result-foot" id="pay-foot">세전 월급 3,750,000원 · 비과세 식대 200,000원 · 부양가족 1명(본인 포함) · 2026년 요율 기준.</p>
-          <div class="result-actions">
-            <button class="rbtn" id="pay-copy" type="button"><span id="pay-copy-t">결과 요약 복사</span></button>
-            <button class="rbtn" id="pay-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="pay-save-t">결과 이미지 저장</span></button>
-          </div>
-        </section>
-        <span class="sr" id="pay-live" role="status" aria-live="polite"></span>
-      </div>
-
       <div class="col-inputs">
         <section class="card inputs" id="pay-inputs">
           <h2 class="card-title">내 숫자 넣기</h2>
@@ -1571,7 +1558,32 @@ table.t .num{text-align:right;white-space:nowrap}
           <div class="actions">
             <button class="btn" id="pay-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
           </div>
+          <a class="see-result" href="#pay-result" data-see-result="pay">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
         </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="pay-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 요율 기준 · 비과세 식대 반영</span>
+            <span class="state" id="pay-state" data-tone="good"><i class="dot"></i><span id="pay-state-t">계산 완료</span></span>
+          </div>
+          <p class="big-label" id="pay-biglabel">월 예상 실수령액</p>
+          <p class="big" aria-live="off"><span class="num" id="pay-big">3,245,095</span><span class="unit">원</span></p>
+          <p class="result-note" id="pay-note">세전 월급 3,750,000원에서 4대보험 344,965원과 소득세·지방소득세 159,940원을 뺀 금액이에요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">월 공제 합계 (4대보험 + 세금)</span><span class="v v-lg" id="pay-ded">504,905원</span></div>
+            <div class="stat"><span class="k">4대보험 합계</span><span class="v" id="pay-ins">344,965원</span></div>
+            <div class="stat"><span class="k">소득세 + 지방소득세</span><span class="v" id="pay-tax">159,940원</span></div>
+            <div class="stat span2"><span class="k">연간 실수령액 (세후)</span><span class="v" id="pay-annual-net">38,941,140원</span></div>
+          </div>
+          <p class="result-foot" id="pay-foot">세전 월급 3,750,000원 · 비과세 식대 200,000원 · 부양가족 1명(본인 포함) · 2026년 요율 기준.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="pay-copy" type="button"><span id="pay-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="pay-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="pay-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="pay-live" role="status" aria-live="polite"></span>
       </div>
 
       <div class="col-detail">
@@ -1646,30 +1658,6 @@ table.t .num{text-align:right;white-space:nowrap}
   <section class="panel" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
     <div class="layout">
 
-      <div class="col-result">
-        <section class="card result" id="loan-result">
-          <div class="result-top">
-            <span class="eyebrow">2026년 기준 · 원 단위 반올림</span>
-            <span class="state" id="loan-state" data-tone="good"><i class="dot"></i><span id="loan-state-t">원리금균등</span></span>
-          </div>
-          <p class="big-label" id="loan-biglabel">월 납입금 (매월 동일)</p>
-          <p class="big" aria-live="off"><span class="num" id="loan-big">1,887,123</span><span class="unit">원</span></p>
-          <p class="result-note" id="loan-note">원금 100,000,000원, 연 5%, 60개월 원리금균등 상환. 매월 1,887,123원씩 내면 총 이자 13,227,402원을 내고, 원금과 합쳐 113,227,402원을 갚아요.</p>
-          <div class="stats">
-            <div class="stat span2"><span class="k">총 이자</span><span class="v v-lg" id="loan-interest">13,227,402원</span></div>
-            <div class="stat"><span class="k">총 상환액 (원금 + 이자)</span><span class="v" id="loan-total">113,227,402원</span></div>
-            <div class="stat"><span class="k">월 평균 이자</span><span class="v" id="loan-avg-int">220,457원</span></div>
-            <div class="stat span2"><span class="k" id="loan-last-k">마지막 회차 납입금</span><span class="v" id="loan-last">1,887,123원</span></div>
-          </div>
-          <p class="result-foot" id="loan-foot">원금 100,000,000원 × 연 5% × 60개월(5년) · 원리금균등 · 원 단위 반올림.</p>
-          <div class="result-actions">
-            <button class="rbtn" id="loan-copy" type="button"><span id="loan-copy-t">결과 요약 복사</span></button>
-            <button class="rbtn" id="loan-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="loan-save-t">결과 이미지 저장</span></button>
-          </div>
-        </section>
-        <span class="sr" id="loan-live" role="status" aria-live="polite"></span>
-      </div>
-
       <div class="col-inputs">
         <section class="card inputs" id="loan-inputs">
           <h2 class="card-title">내 숫자 넣기</h2>
@@ -1727,7 +1715,32 @@ table.t .num{text-align:right;white-space:nowrap}
           <div class="actions">
             <button class="btn" id="loan-reset" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>기본값으로 되돌리기</button>
           </div>
+          <a class="see-result" href="#loan-result" data-see-result="loan">결과 보기 <span class="arr" aria-hidden="true">↓</span></a>
         </section>
+      </div>
+
+      <div class="col-result">
+        <section class="card result" id="loan-result">
+          <div class="result-top">
+            <span class="eyebrow">2026년 기준 · 원 단위 반올림</span>
+            <span class="state" id="loan-state" data-tone="good"><i class="dot"></i><span id="loan-state-t">원리금균등</span></span>
+          </div>
+          <p class="big-label" id="loan-biglabel">월 납입금 (매월 동일)</p>
+          <p class="big" aria-live="off"><span class="num" id="loan-big">1,887,123</span><span class="unit">원</span></p>
+          <p class="result-note" id="loan-note">원금 100,000,000원, 연 5%, 60개월 원리금균등 상환. 매월 1,887,123원씩 내면 총 이자 13,227,402원을 내고, 원금과 합쳐 113,227,402원을 갚아요.</p>
+          <div class="stats">
+            <div class="stat span2"><span class="k">총 이자</span><span class="v v-lg" id="loan-interest">13,227,402원</span></div>
+            <div class="stat"><span class="k">총 상환액 (원금 + 이자)</span><span class="v" id="loan-total">113,227,402원</span></div>
+            <div class="stat"><span class="k">월 평균 이자</span><span class="v" id="loan-avg-int">220,457원</span></div>
+            <div class="stat span2"><span class="k" id="loan-last-k">마지막 회차 납입금</span><span class="v" id="loan-last">1,887,123원</span></div>
+          </div>
+          <p class="result-foot" id="loan-foot">원금 100,000,000원 × 연 5% × 60개월(5년) · 원리금균등 · 원 단위 반올림.</p>
+          <div class="result-actions">
+            <button class="rbtn" id="loan-copy" type="button"><span id="loan-copy-t">결과 요약 복사</span></button>
+            <button class="rbtn" id="loan-save" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="loan-save-t">결과 이미지 저장</span></button>
+          </div>
+        </section>
+        <span class="sr" id="loan-live" role="status" aria-live="polite"></span>
       </div>
 
       <div class="col-detail">
@@ -3641,10 +3654,13 @@ table.t .num{text-align:right;white-space:nowrap}
     var res = panel.querySelector('.result');
     var inp = panel.querySelector('.inputs');
     if (!res || !inp) { minibar.classList.remove('on'); return; }
-    var rr = res.getBoundingClientRect(), ri = inp.getBoundingClientRect();
-    var past = rr.bottom < 4;
-    var inputsVisible = ri.bottom > 80 && ri.top < window.innerHeight - 20;
-    if (past && inputsVisible) {
+    var rr = res.getBoundingClientRect();
+    var tabsRect = tabs && tabs[0] ? tabs[0].getBoundingClientRect() : null;
+    var tabsGone = !tabsRect || tabsRect.bottom < 8;
+    var resVisible = rr.bottom > 8 && rr.top < window.innerHeight - 8;
+    // 입력이 먼저·결과가 아래인 모바일 흐름: 탭이 화면 위로 지나갔고 결과 카드가 화면에 없을 때만
+    // 상단 미니바로 실시간 결과를 보여 준다.
+    if (tabsGone && !resVisible) {
       var m = mini[activeTab];
       if (m) {
         mbLabel.textContent = m.label;
@@ -4798,6 +4814,18 @@ table.t .num{text-align:right;white-space:nowrap}
       else if (e.key === 'Home') ni = 0;
       else if (e.key === 'End') ni = tabs.length - 1;
       if (ni !== null) { e.preventDefault(); tabs[ni].focus(); selectTab(tabs[ni].getAttribute('data-tab')); }
+    });
+  });
+
+  /* ---------- 모바일: 입력 폼 하단 ‘결과 보기 ↓’ → 결과 카드로 이동 ---------- */
+  $$('.see-result').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      var target = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+      if (!target) return;
+      e.preventDefault();
+      try { target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+      catch (err) { target.scrollIntoView(); }
     });
   });
 
