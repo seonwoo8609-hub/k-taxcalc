@@ -36,8 +36,9 @@
 
 ## 애드센스
 
-- 심사 승인 후 `ads.txt`에 발급받은 게시자 ID 한 줄을 넣습니다.
-- 애드센스 스크립트(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-..."></script>`)를 각 HTML `<head>`에 추가하고 광고 슬롯을 배치합니다.
+- 애드센스 게시자 ID: `pub-6403948039754363` (2026-12-22 계정 생성·사이트 연결, 심사 요청)
+- `ads.txt`: `google.com, pub-6403948039754363, DIRECT, f08c47fec0942fa0`
+- 애드센스 스크립트(`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6403948039754363" crossorigin="anonymous"></script>`)를 각 HTML `<head>`에 추가했습니다. 심사 승인 후 광고 슬롯을 배치합니다.
 - `privacy.html`의 쿠키·제3자 광고 안내는 광고 게재 시점에 맞춰 최신 내용으로 확인합니다.
 
 ## 기준일
